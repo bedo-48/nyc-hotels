@@ -3,6 +3,321 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NYC Trip · Hotels</title>
+<meta name="description" content="Group trip to New York, January 7–11, 2027: hotel leaderboard scored 1–100, adjustable priorities, and a form to suggest more hotels.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1412);--ink:light-dark(#10201c,#e9f0ea);--mut:light-dark(#53665f,#a2b3ac);--card:light-dark(#f4f8f1,#16201d);--line:light-dark(#dbe4dd,#2a3833);--g:#00463c;--lime:#e6f5c8;--coral:#ff6f59;--sky:#3d7bfd;--sun:#ffc53d;--mint:#00a37a;--pink:#f15bb5;--grape:#8b5cf6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.08;margin:0}
+.w{max-width:1180px;margin:0 auto;padding:0 18px}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav.top{position:sticky;top:0;z-index:5;background:#06302a;color:#fff}
+nav.top .w{display:flex;align-items:center;gap:14px;min-height:56px;flex-wrap:wrap}
+.brand{font-family:"Inter Tight";font-weight:800;font-size:18px;margin-right:auto}
+.brand span{color:var(--lime)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;font-weight:600;font-size:14px;text-decoration:none;border:1px solid rgba(255,255,255,.18)}
+.tab.on{background:var(--coral);color:#10201c;border-color:var(--coral)}
+.tab.soon{opacity:.75}
+.tab i{font-style:normal;font-size:11px;background:rgba(255,255,255,.16);padding:1px 7px;border-radius:999px}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+@media(max-width:600px){nav.top{position:static}}
+</style>
+<nav class="top" aria-label="Trip sections">
+ <div class="w">
+  <div class="brand">NYC Trip <span>Jan 7–11</span></div>
+  <div class="tabs">
+   <a class="tab on" href="./" aria-current="page"><span class="dot" style="background:#10201c"></span>Hotels</a>
+   <span class="tab soon"><span class="dot" style="background:var(--sky)"></span>Activities <i>soon</i></span>
+   <span class="tab soon"><span class="dot" style="background:var(--sun)"></span>Food <i>soon</i></span>
+  </div>
+ </div>
+</nav>
+
+<style>
+.hero{background:var(--g);color:#fff;padding:38px 0 34px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(255,111,89,.55),rgba(255,111,89,0) 70%)}
+.hero .w{position:relative;z-index:1}
+.hero .tag{color:var(--lime);font-weight:600;font-size:15px}
+.hero h1{font-size:clamp(30px,5vw,50px);margin:10px 0 12px;max-width:850px}
+.hero p{max-width:680px;color:#d4eadf;margin:0 0 20px}
+.top1{background:var(--lime);color:#10201c;border-radius:20px;padding:22px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:22px;align-items:center}
+.ring{width:118px;height:118px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c,#1f9d55) calc(var(--p,0)*1%),rgba(0,0,0,.08) 0)}
+.ring b{width:92px;height:92px;border-radius:50%;background:var(--lime);display:grid;place-items:center;font:800 38px/1 "Inter Tight"}
+.top1 h2{font-size:clamp(22px,3vw,30px);margin:4px 0 6px}
+.top1 .meta{font-size:15px;color:#33473f}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--coral);color:#10201c;font-weight:700;text-decoration:none;border:0;cursor:pointer}
+.btn.ghost{background:transparent;border:2px solid currentColor}
+@media(max-width:720px){.top1{grid-template-columns:auto minmax(0,1fr)}.top1 .btn{grid-column:1/-1}}
+</style>
+<header class="hero">
+ <div class="w">
+  <div class="tag">6 people · 4 nights · Thu Jan 7 → Mon Jan 11, 2027 · 2 rooms</div>
+  <h1>Hotel leaderboard: every option scored from 1 to 100</h1>
+  <p>Each hotel is scored on price, guest rating, comfort, parking, location and breakfast. Change the priorities below and the ranking updates. Found a better place? Suggest it and it joins the leaderboard for everyone.</p>
+  <div class="top1" id="top1">
+   <div class="ring" id="top1ring"><b id="top1score">–</b></div>
+   <div>
+    <div style="font-weight:700;color:#b33a28">#1 right now</div>
+    <h2 id="top1name">Loading…</h2>
+    <div class="meta" id="top1meta"></div>
+   </div>
+   <a class="btn" id="top1link" href="#board">See ranking</a>
+  </div>
+ </div>
+</header>
+
+<style>
+.prio{padding:30px 0 8px}
+.prio h2,.board h2,.how h2,.sug h2{font-size:clamp(24px,3vw,32px)}
+.lead{color:var(--mut);margin:6px 0 16px;max-width:72ch}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.pre{min-height:40px;padding:0 15px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-weight:600;cursor:pointer}
+.pre[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sliders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 22px}
+@media(max-width:820px){.sliders{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.sliders{grid-template-columns:minmax(0,1fr)}}
+.sl label{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:15px}
+.sl label span:first-child{display:flex;align-items:center;gap:8px}
+.sl output{font-variant-numeric:tabular-nums;color:var(--mut);font-weight:500}
+.sl input{width:100%;height:32px;accent-color:var(--c)}
+.mix{display:flex;height:12px;border-radius:6px;overflow:hidden;margin-top:14px}
+.mix i{display:block;height:100%}
+</style>
+<section class="prio w" aria-labelledby="ph">
+ <h2 id="ph">What matters most to the group?</h2>
+ <p class="lead">Pick a preset or drag the sliders. The score for every hotel is recalculated with these weights. Your choice is saved on this device only.</p>
+ <div class="presets" id="presets"></div>
+ <div class="sliders" id="sliders"></div>
+ <div class="mix" id="mix" aria-hidden="true"></div>
+</section>
+
+<style>
+.board{padding:30px 0 10px}
+.list{display:flex;flex-direction:column;gap:12px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;display:grid;grid-template-columns:2.4em 64px minmax(0,1fr) auto;gap:14px;align-items:center}
+.item.mine{border-color:var(--sky);box-shadow:0 0 0 2px color-mix(in srgb,var(--sky) 35%,transparent)}
+.rk{font:800 24px/1 "Inter Tight";color:var(--mut);text-align:center}
+.sc{width:64px;height:64px;border-radius:16px;display:grid;place-items:center;font:800 28px/1 "Inter Tight";color:#fff}
+.item h3{font-size:19px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chip{font-size:12.5px;padding:2px 9px;border-radius:999px;background:var(--lime);color:#10201c;font-weight:600}
+.chip.nj{background:#d7f5ea}.chip.ny{background:#ffe0da}.chip.s{background:#dde8ff}.chip.no{background:transparent;border:1px solid var(--line);color:var(--mut)}
+.facts{font-size:14px;color:var(--mut)}
+.facts b{color:var(--ink);font-weight:600}
+.seg{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--line);margin-top:8px}
+.seg i{display:block;height:100%}
+.item details{grid-column:3/-1;font-size:14.5px}
+.item summary{cursor:pointer;color:var(--mut);font-weight:600;min-height:32px;display:flex;align-items:center}
+.item dl{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:4px 12px;margin:6px 0 0}
+.item dt{color:var(--mut)}.item dd{margin:0}
+.item .btn{min-height:40px;padding:0 14px;font-size:14px}
+@media(max-width:640px){.item{grid-template-columns:2em 56px minmax(0,1fr)}.sc{width:56px;height:56px;font-size:24px}.item>.btn{grid-column:1/-1}.item details{grid-column:1/-1}}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--mut);margin:10px 0 0}
+.legend span{display:flex;align-items:center;gap:6px}
+.status{font-size:13px;color:var(--mut);margin-top:10px}
+</style>
+<section class="board w" id="board" aria-labelledby="bh">
+ <h2 id="bh">Leaderboard</h2>
+ <p class="lead">Price is per person for the 4 nights, before tax, with parking included. Bars show where each hotel earns its points.</p>
+ <div class="list" id="list"></div>
+ <div class="legend" id="legend"></div>
+ <div class="status" id="status">Loading group suggestions…</div>
+</section>
+
+<style>
+.sug{padding:34px 0 10px}
+.sugbox{background:linear-gradient(135deg,#0b2f6b,#3d7bfd);color:#fff;border-radius:22px;padding:24px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px}
+@media(max-width:860px){.sugbox{grid-template-columns:minmax(0,1fr)}}
+.sugbox .lead{color:#dbe6ff}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}
+@media(max-width:560px){form{grid-template-columns:minmax(0,1fr)}}
+.f{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:600}
+.f.full{grid-column:1/-1}
+.f small{font-weight:400;color:#c9d8ff}
+.f input,.f select,.f textarea{font-size:16px;min-height:44px;border-radius:12px;border:0;padding:10px 12px;background:#fff;color:#10201c}
+.f textarea{min-height:76px;resize:vertical}
+.chk{flex-direction:row;align-items:center;gap:10px;min-height:44px}
+.chk input{width:22px;height:22px;min-height:0;accent-color:var(--coral)}
+.prev{background:rgba(255,255,255,.12);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px;align-self:start}
+.prev .sc{width:84px;height:84px;font-size:36px;border-radius:20px}
+.prev .row{display:flex;gap:14px;align-items:center}
+.prev .acts{display:flex;flex-wrap:wrap;gap:10px}
+.prev .btn.ghost{color:#fff}
+.err{color:#ffd1c9;font-size:14px;min-height:1.4em}
+.fine{font-size:13px;color:#c9d8ff}
+</style>
+<section class="sug w" id="suggest" aria-labelledby="sh">
+ <div class="sugbox">
+  <div>
+   <h2 id="sh">Suggest a hotel</h2>
+   <p class="lead">Fill in what you know. The score is calculated live with the same rules as the leaderboard.</p>
+   <form id="form" novalidate>
+    <label class="f full">Hotel name *<input id="i_n" maxlength="80" required autocomplete="off"></label>
+    <label class="f">Area<input id="i_w" maxlength="60" placeholder="e.g. Midtown, Manhattan"></label>
+    <label class="f">Side<select id="i_zone"><option value="ny">Manhattan / NYC</option><option value="nj">New Jersey</option></select></label>
+    <label class="f full">Booking or hotel link<input id="i_u" type="url" inputmode="url" maxlength="400" placeholder="https://"></label>
+    <label class="f">Guest rating (out of 10) *<input id="i_r" type="number" inputmode="decimal" min="1" max="10" step="0.1" required></label>
+    <label class="f">Total price, 6 people, 4 nights *<small>Before tax, in $</small><input id="i_total" type="number" inputmode="numeric" min="100" max="20000" step="1" required></label>
+    <label class="f">Parking per day ($)<small>0 if free</small><input id="i_park" type="number" inputmode="numeric" min="0" max="200" step="1" value="0"></label>
+    <label class="f">Minutes to Times Square<small>By transit, approximate</small><input id="i_min" type="number" inputmode="numeric" min="0" max="120" step="1" value="25"></label>
+    <label class="f">Room setup<select id="i_setup"><option value="suite">Suites or studios with own bathroom</option><option value="standard" selected>Standard hotel rooms</option><option value="shared">Shared bathroom / bunks</option></select></label>
+    <label class="f chk"><input id="i_bk" type="checkbox">Breakfast included</label>
+    <label class="f">Your name<input id="i_by" maxlength="40" autocomplete="given-name"></label>
+    <label class="f full">Why this one?<textarea id="i_note" maxlength="300"></textarea></label>
+   </form>
+  </div>
+  <div class="prev" aria-live="polite">
+   <div class="row"><div class="sc" id="p_sc" style="background:#ffffff33">–</div><div><div style="font-weight:700" id="p_name">Your suggestion</div><div class="fine" id="p_rank">Fill in name, rating and price</div></div></div>
+   <div class="seg" id="p_seg" style="background:rgba(255,255,255,.2)"></div>
+   <div class="err" id="p_err"></div>
+   <div class="acts">
+    <a class="btn" id="send" href="#" target="_blank" rel="noopener" aria-disabled="true">Send to the group</a>
+    <button class="btn ghost" id="copy" type="button">Copy details</button>
+   </div>
+   <div class="fine">“Send” opens a short GitHub form already filled in (a free GitHub account is needed). Press “Submit new issue” and the hotel appears on the leaderboard for everyone within about 2 minutes. No GitHub? Use “Copy details” and text it to the organizer.</div>
+  </div>
+ </div>
+</section>
+
+<style>
+.how{padding:34px 0 10px}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:820px){.rules{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.rules{grid-template-columns:minmax(0,1fr)}}
+.rule{border-radius:16px;padding:14px 16px;background:var(--card);border-top:5px solid var(--c)}
+.rule b{display:block;font-family:"Inter Tight";font-size:17px}
+.rule span{font-size:14px;color:var(--mut)}
+.notes{padding:28px 0 50px}
+.notes ul{margin:8px 0 0;padding-left:20px;max-width:78ch}
+.notes li{margin-bottom:6px}
+footer{background:#06302a;color:#cfe3d9;font-size:13px;padding:18px 0}
+</style>
+<section class="how w" aria-labelledby="hh">
+ <h2 id="hh">How the score works</h2>
+ <p class="lead">Each factor gives 0 to 1 point, multiplied by its weight, then scaled to 1–100.</p>
+ <div class="rules" id="rules"></div>
+</section>
+
+<section class="notes w">
+ <h2 style="font-size:24px">Check before booking</h2>
+ <ul>
+  <li><b>Prices</b> come from Booking.com on December 15, 2026, before tax (about +15% in New York, +13% in New Jersey). They change daily.</li>
+  <li><b>Minutes to Times Square</b> for the first six hotels are rough transit estimates, not measured trips.</li>
+  <li><b>Manhattan parking</b> rates come from hotel answers on Booking; some are a few years old. Call the hotel to confirm price and vehicle size.</li>
+  <li><b>Suggestions</b> are added by group members as typed; nobody checks them before they appear.</li>
+ </ul>
+</section>
+<footer><div class="w">Group trip planner · Hotels page. Activities and Food pages coming next.</div></footer>
+
+<script>
+{
+const REPO='bedo-48/nyc-hotels';
+const B='checkin=2027-01-07&checkout=2027-01-11&group_adults=6&no_rooms=2&group_children=0&selected_currency=USD';
+const L=s=>'https://www.booking.com/hotel/us/'+s+'.html?'+B;
+const F=[
+ {k:'price',t:'Price',c:'#ff6f59',d:'$170 per person or less = full points, $420+ = zero.'},
+ {k:'rating',t:'Guest rating',c:'#ffc53d',d:'9.5/10 = full points, 6.5 or less = zero.'},
+ {k:'comfort',t:'Comfort',c:'#3d7bfd',d:'Suites or studios with own bathroom = 1, standard rooms = 0.55, shared bathroom = 0.1.'},
+ {k:'parking',t:'Parking',c:'#00a37a',d:'Free = full points, $70 a day or more = zero.'},
+ {k:'location',t:'Location',c:'#8b5cf6',d:'15 min or less to Times Square = full points, 60+ min = zero.'},
+ {k:'breakfast',t:'Breakfast',c:'#f15bb5',d:'Included = full points.'}
+];
+const PRESETS={Balanced:{price:30,rating:20,comfort:20,parking:15,location:10,breakfast:5},Budget:{price:45,rating:15,comfort:10,parking:20,location:5,breakfast:5},Comfort:{price:15,rating:20,comfort:35,parking:10,location:10,breakfast:10},'Manhattan first':{price:20,rating:15,comfort:20,parking:10,location:30,breakfast:5}};
+const BASE=[
+ {id:'harmony',n:'Harmony Suites Secaucus Meadowlands',w:'Secaucus, NJ',zone:'nj',r:8.1,total:1352,park:0,bk:true,setup:'suite',min:30,room:'2 two-bedroom suites, each with a living room and bathroom (2 king beds + 2 sofa beds)',note:'Each group of 3 gets its own apartment. Indoor pool. Free private parking.',u:L('harmony-suites')},
+ {id:'bwp',n:'Best Western Premier NYC Gateway',w:'North Bergen, NJ',zone:'nj',r:8.6,total:1168,park:0,bk:false,setup:'standard',min:30,room:'1 room with a king bed + 1 room with 2 queen beds',note:'Very well rated and cheap. Indoor pool. Free garage parking.',u:L('best-western-premier-nyc-gateway')},
+ {id:'homewood',n:'Homewood Suites by Hilton Edgewater',w:'Edgewater, NJ',zone:'nj',r:8.8,total:1272,park:0,bk:true,setup:'suite',min:35,room:'Studio suites with a full kitchen',note:'Highest rating here. Quiet area on the Hudson. Free parking.',u:L('homewood-suites-by-hilton-r-edgewater-nyc-area')},
+ {id:'resinn',n:'Residence Inn World Trade Center',w:'Financial District, Manhattan',zone:'ny',r:8.7,total:1674,park:30,bk:true,setup:'suite',min:20,room:'2 studios, each with its own bathroom (king bed + sofa bed), kitchenette',note:'Most space in Manhattan. Partner garage at 80 Gold St: $35 weekdays, $25 weekends.',u:L('residence-inn-by-marriott-new-york-manhattan-world-trade-center-area')},
+ {id:'fourpts',n:'Four Points by Sheraton Downtown',w:'Financial District, Manhattan',zone:'ny',r:8.2,total:1285,park:40,bk:false,setup:'standard',min:20,room:'1 queen room + 1 room with 2 double beds',note:'Cheapest Manhattan pick. Free cancellation, pay at the hotel. Parking ~$35 car / ~$45 SUV (2021 rate).',u:L('four-points-by-sheraton-financial-district')},
+ {id:'courtyard',n:'Courtyard by Marriott World Trade Center',w:'Financial District, Manhattan',zone:'ny',r:8.5,total:1454,park:55,bk:false,setup:'standard',min:20,room:'1 room with a king bed + 1 room with 2 double beds',note:'Recent, well-rated hotel. No hotel parking; nearby garage ~$55/day.',u:L('courtyard-marriott-new-york-world-trade-cente')}
+];
+const SETUP={suite:1,standard:.55,shared:.1};
+const SETUPTXT={suite:'Suites / studios',standard:'Standard rooms',shared:'Shared bathroom'};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cl=x=>Math.max(0,Math.min(1,x));
+const num=(v,a,b,d)=>{const x=Number(v);return Number.isFinite(x)?Math.max(a,Math.min(b,x)):d};
+const safeUrl=u=>/^https:\/\/[^\s"'<>]+$/.test(String(u||''))?String(u):'';
+const pp=h=>(h.total+h.park*4)/6;
+const parts=h=>({price:cl((420-pp(h))/250),rating:cl((h.r-6.5)/3),comfort:SETUP[h.setup]??.55,parking:cl(1-h.park/70),location:cl((60-h.min)/45),breakfast:h.bk?1:0});
+let W={...PRESETS.Balanced};
+try{const s=JSON.parse(localStorage.getItem('nyc-weights')||'null');if(s&&typeof s==='object')F.forEach(f=>{if(Number.isFinite(s[f.k]))W[f.k]=num(s[f.k],0,50,W[f.k])})}catch(e){}
+const score=h=>{const p=parts(h);const tw=F.reduce((a,f)=>a+W[f.k],0)||1;const contrib=F.map(f=>({...f,v:W[f.k]*p[f.k]/tw}));const tot=contrib.reduce((a,c)=>a+c.v,0);return{s:Math.round(1+99*tot),contrib}};
+const col=s=>s>=80?'#1f9d55':s>=65?'#6aa318':s>=50?'#e39b00':'#e2553f';
+let SUG=[];
+const clean=o=>{if(!o||typeof o!=='object')return null;const n=String(o.n||'').trim().slice(0,80);const r=num(o.r,1,10,NaN),total=num(o.total,100,20000,NaN);if(!n||!Number.isFinite(r)||!Number.isFinite(total))return null;return{id:'s'+String(o.id||'').replace(/\D/g,'').slice(0,8),n,w:String(o.w||'').slice(0,60),zone:o.zone==='nj'?'nj':'ny',r,total,park:num(o.park,0,200,0),bk:o.bk===true,setup:SETUP[o.setup]!=null?o.setup:'standard',min:num(o.min,0,120,30),room:'',note:String(o.note||'').slice(0,300),u:safeUrl(o.u),by:String(o.by||'').slice(0,40),sug:true}};
+
+/* priorities */
+const presets=document.getElementById('presets'),sliders=document.getElementById('sliders'),mix=document.getElementById('mix');
+presets.innerHTML=Object.keys(PRESETS).map(k=>`<button class="pre" type="button" data-p="${esc(k)}" aria-pressed="false">${esc(k)}</button>`).join('');
+sliders.innerHTML=F.map(f=>`<div class="sl" style="--c:${f.c}"><label for="w_${f.k}"><span><span class="dot" style="background:${f.c}"></span>${f.t}</span><output id="o_${f.k}"></output></label><input id="w_${f.k}" type="range" min="0" max="50" step="5"></div>`).join('');
+document.getElementById('rules').innerHTML=F.map(f=>`<div class="rule" style="--c:${f.c}"><b>${f.t}</b><span>${esc(f.d)}</span></div>`).join('');
+document.getElementById('legend').innerHTML=F.map(f=>`<span><span class="dot" style="background:${f.c}"></span>${f.t}</span>`).join('');
+const syncW=()=>{const tw=F.reduce((a,f)=>a+W[f.k],0)||1;F.forEach(f=>{document.getElementById('w_'+f.k).value=W[f.k];document.getElementById('o_'+f.k).textContent=Math.round(W[f.k]/tw*100)+'%'});mix.innerHTML=F.map(f=>`<i style="width:${W[f.k]/tw*100}%;background:${f.c}"></i>`).join('');presets.querySelectorAll('.pre').forEach(b=>{const p=PRESETS[b.dataset.p];b.setAttribute('aria-pressed',String(F.every(f=>p[f.k]===W[f.k])))});try{localStorage.setItem('nyc-weights',JSON.stringify(W))}catch(e){}};
+presets.addEventListener('click',e=>{const b=e.target.closest('.pre');if(!b)return;W={...PRESETS[b.dataset.p]};syncW();render();preview()});
+sliders.addEventListener('input',e=>{const k=e.target.id.replace('w_','');if(k in W){W[k]=Number(e.target.value);syncW();render();preview()}});
+
+/* leaderboard */
+const list=document.getElementById('list');
+const ranked=()=>[...BASE,...SUG].map(h=>({h,...score(h)})).sort((a,b)=>b.s-a.s||pp(a.h)-pp(b.h));
+const render=()=>{const R=ranked();list.innerHTML=R.map((x,i)=>{const h=x.h;return `<article class="item${h.sug?' mine':''}">
+ <div class="rk">${i+1}</div>
+ <div class="sc" style="background:${col(x.s)}" aria-label="Score ${x.s} out of 100">${x.s}</div>
+ <div><h3>${esc(h.n)}</h3>
+  <div class="chips"><span class="chip ${h.zone}">${h.zone==='nj'?'New Jersey':'Manhattan / NYC'}</span>${h.bk?'<span class="chip">Breakfast</span>':'<span class="chip no">No breakfast</span>'}<span class="chip ${h.park?'no':''}">${h.park?'Parking $'+Math.round(h.park)+'/day':'Free parking'}</span>${h.sug?`<span class="chip s">Suggested${h.by?' by '+esc(h.by):''}</span>`:''}</div>
+  <div class="facts"><b>$${Math.round(pp(h))}</b>/person · <b>${h.r.toFixed(1)}</b>/10 · ${SETUPTXT[h.setup]} · ~${Math.round(h.min)} min to Times Sq</div>
+  <div class="seg" title="Points by factor">${x.contrib.map(c=>`<i style="width:${c.v*100}%;background:${c.c}"></i>`).join('')}</div>
+ </div>
+ ${h.u?`<a class="btn" href="${esc(h.u)}" target="_blank" rel="noopener">View</a>`:'<span></span>'}
+ <details><summary>Details</summary><dl><dt>Area</dt><dd>${esc(h.w||'—')}</dd><dt>Group total</dt><dd>$${Math.round(h.total).toLocaleString('en-US')} rooms + $${Math.round(h.park*4)} parking, before tax</dd>${h.room?`<dt>Rooms</dt><dd>${esc(h.room)}</dd>`:''}${h.note?`<dt>${h.sug?'Why':'Notes'}</dt><dd>${esc(h.note)}</dd>`:''}<dt>Points</dt><dd>${x.contrib.map(c=>esc(c.t)+' '+Math.round(c.v*99)).join(' · ')}</dd></dl></details>
+</article>`}).join('');
+ const t=R[0];document.getElementById('top1name').textContent=t.h.n;document.getElementById('top1score').textContent=t.s;
+ const ring=document.getElementById('top1ring');ring.style.setProperty('--p',t.s);ring.style.setProperty('--c',col(t.s));
+ document.getElementById('top1meta').textContent=`${t.h.w} · $${Math.round(pp(t.h))} per person before tax · ${t.h.r.toFixed(1)}/10 · ${t.h.bk?'breakfast included':'no breakfast'} · ${t.h.park?'parking $'+Math.round(t.h.park)+'/day':'free parking'}`;
+ const l=document.getElementById('top1link');if(t.h.u){l.href=t.h.u;l.target='_blank';l.rel='noopener';l.textContent='View on Booking'}else{l.href='#board';l.removeAttribute('target');l.textContent='See ranking'}
+};
+
+/* suggestion form */
+const $=id=>document.getElementById(id);
+const draft=()=>({n:$('i_n').value.trim(),w:$('i_w').value.trim(),zone:$('i_zone').value,u:$('i_u').value.trim(),r:$('i_r').value===''?NaN:Number($('i_r').value),total:$('i_total').value===''?NaN:Number($('i_total').value),park:num($('i_park').value,0,200,0),min:num($('i_min').value,0,120,30),setup:$('i_setup').value,bk:$('i_bk').checked,by:$('i_by').value.trim(),note:$('i_note').value.trim()});
+const problems=d=>{const p=[];if(!d.n)p.push('Add the hotel name.');if(!(d.r>=1&&d.r<=10))p.push('Rating must be between 1 and 10.');if(!(d.total>=100&&d.total<=20000))p.push('Total price must be between $100 and $20,000.');if(d.u&&!safeUrl(d.u))p.push('The link must start with https://');return p};
+const send=$('send');
+const preview=()=>{const d=draft(),p=problems(d);$('p_name').textContent=d.n||'Your suggestion';
+ if(p.length){$('p_sc').textContent='–';$('p_sc').style.background='#ffffff33';$('p_seg').innerHTML='';$('p_rank').textContent='Fill in name, rating and price';$('p_err').textContent=(d.n||d.r||d.total)?p[0]:'';send.setAttribute('aria-disabled','true');send.href='#';return}
+ const h={...d,u:safeUrl(d.u)},x=score(h),rank=ranked().filter(y=>y.s>x.s).length+1;
+ $('p_sc').textContent=x.s;$('p_sc').style.background=col(x.s);$('p_rank').textContent=`Would rank #${rank} · $${Math.round(pp(h))} per person`;$('p_err').textContent='';
+ $('p_seg').innerHTML=x.contrib.map(c=>`<i style="width:${c.v*100}%;background:${c.c}"></i>`).join('');
+ const payload={n:h.n,w:h.w,zone:h.zone,u:h.u,r:h.r,total:h.total,park:h.park,min:h.min,setup:h.setup,bk:h.bk,by:h.by,note:h.note};
+ const body='Hotel suggestion from the trip page. Just press **Submit new issue** below — nothing else to do.\n\n```json\n'+JSON.stringify(payload,null,1)+'\n```\n';
+ send.href=`https://github.com/${REPO}/issues/new?title=${encodeURIComponent('[Hotel suggestion] '+h.n)}&body=${encodeURIComponent(body)}`;send.setAttribute('aria-disabled','false')};
+$('form').addEventListener('input',preview);$('form').addEventListener('change',preview);
+$('form').addEventListener('submit',e=>e.preventDefault());
+send.addEventListener('click',e=>{if(send.getAttribute('aria-disabled')==='true'){e.preventDefault();const p=problems(draft());$('p_err').textContent=p[0]||''}});
+$('copy').addEventListener('click',async()=>{const d=draft(),p=problems(d);if(p.length){$('p_err').textContent=p[0];return}const x=score(d);const t=`Hotel suggestion: ${d.n}${d.w?' ('+d.w+')':''}\nRating ${d.r}/10 · $${d.total} total for 4 nights · parking $${d.park}/day · ${d.bk?'breakfast included':'no breakfast'} · ${SETUPTXT[d.setup]} · ~${d.min} min to Times Sq\nScore ${x.s}/100${d.u?'\n'+d.u:''}${d.note?'\n'+d.note:''}`;try{await navigator.clipboard.writeText(t);$('copy').textContent='Copied!'}catch(err){$('p_err').textContent='Copy failed — select the text manually.'}setTimeout(()=>{$('copy').textContent='Copy details'},2000)});
+
+/* load shared suggestions */
+const load=async()=>{const st=$('status');for(const url of [`https://raw.githubusercontent.com/${REPO}/main/suggestions.json?t=${Date.now()}`,`./suggestions.json?t=${Date.now()}`]){try{const r=await fetch(url,{cache:'no-store'});if(!r.ok)continue;const a=await r.json();if(!Array.isArray(a))continue;SUG=a.map(clean).filter(Boolean);render();preview();st.textContent=SUG.length?`${SUG.length} group suggestion${SUG.length>1?'s':''} included (outlined in blue).`:'No group suggestions yet — be the first below.';return}catch(e){}}st.textContent='Could not load group suggestions right now; showing the original six hotels.'};
+syncW();render();preview();load();
+}
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NYC Hotels Jan 7–11</title>
 <meta name="description" content="Hotel comparison for 6 people in New York and New Jersey, January 7–11, 2027.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
