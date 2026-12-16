@@ -1,0 +1,87 @@
+name: Add hotel suggestion
+
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  contents: write
+  issues: write
+  pages: write
+
+concurrency:
+  group: suggestions
+  cancel-in-progress: false
+
+jobs:
+  add:
+    if: startsWith(github.event.issue.title, '[Hotel suggestion]')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Parse issue and update suggestions.json
+        id: parse
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const issue = context.payload.issue;
+            const body = String(issue.body || '');
+            const m = body.match(/```json\s*([\s\S]*?)```/);
+            let o = null;
+            try { o = m ? JSON.parse(m[1]) : null; } catch (e) { o = null; }
+            const num = (v, a, b, d) => { const x = Number(v); return Number.isFinite(x) ? Math.max(a, Math.min(b, x)) : d; };
+            const str = (v, n) => String(v ?? '').replace(/[\x00-\x1f\x7f]/g, ' ').trim().slice(0, n);
+            const url = u => /^https:\/\/[^\s"'<>]+$/.test(String(u || '')) && String(u).length <= 400 ? String(u) : '';
+            const setups = ['suite', 'standard', 'shared'];
+            let entry = null;
+            if (o && typeof o === 'object') {
+              const n = str(o.n, 80), r = num(o.r, 1, 10, NaN), total = num(o.total, 100, 20000, NaN);
+              if (n && Number.isFinite(r) && Number.isFinite(total)) {
+                entry = {
+                  id: issue.number, n, w: str(o.w, 60), zone: o.zone === 'nj' ? 'nj' : 'ny',
+                  u: url(o.u), r: Math.round(r * 10) / 10, total: Math.round(total),
+                  park: Math.round(num(o.park, 0, 200, 0)), min: Math.round(num(o.min, 0, 120, 30)),
+                  setup: setups.includes(o.setup) ? o.setup : 'standard', bk: o.bk === true,
+                  by: str(o.by, 40) || str(issue.user && issue.user.login, 40), note: str(o.note, 300),
+                  at: new Date().toISOString().slice(0, 10)
+                };
+              }
+            }
+            if (!entry) { core.setOutput('ok', 'false'); return; }
+            let list = [];
+            try { list = JSON.parse(fs.readFileSync('suggestions.json', 'utf8')); } catch (e) { list = []; }
+            if (!Array.isArray(list)) list = [];
+            list = list.filter(x => x && x.id !== entry.id);
+            list.push(entry);
+            fs.writeFileSync('suggestions.json', JSON.stringify(list, null, 1) + '\n');
+            core.setOutput('ok', 'true');
+
+      - name: Commit
+        if: steps.parse.outputs.ok == 'true'
+        env:
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          git config user.name "trip-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add suggestions.json
+          git diff --cached --quiet || git commit -m "Add hotel suggestion #$ISSUE_NUMBER"
+          git push
+
+      - name: Rebuild site, reply and close
+        uses: actions/github-script@v7
+        env:
+          OK: ${{ steps.parse.outputs.ok }}
+        with:
+          script: |
+            const ok = process.env.OK === 'true';
+            const { owner, repo } = context.repo;
+            const issue_number = context.payload.issue.number;
+            if (ok) {
+              try { await github.request('POST /repos/{owner}/{repo}/pages/builds', { owner, repo }); } catch (e) {}
+              await github.rest.issues.createComment({ owner, repo, issue_number, body: 'Thanks! The hotel is now on the leaderboard: https://obedev.app/nyc-hotels/ (refresh in a minute or two).' });
+              await github.rest.issues.update({ owner, repo, issue_number, state: 'closed' });
+            } else {
+              await github.rest.issues.createComment({ owner, repo, issue_number, body: 'Sorry, I could not read this suggestion. Please use the form on https://obedev.app/nyc-hotels/ so the details come through in the right format.' });
+            }
