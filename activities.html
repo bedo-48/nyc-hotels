@@ -69,7 +69,7 @@ nav.top .w{display:flex;align-items:center;gap:14px;min-height:56px;flex-wrap:wr
 </style>
 <header class="hero">
  <div class="w">
-  <div class="tag">6 adults · Thu Jan 7 → Mon Jan 11, 2027 · balanced pace (2–3 things a day)</div>
+  <div class="tag">6 adults · arriving late Thu Jan 7 · activities Fri Jan 8 → Mon Jan 11 · 2–3 things a day</div>
   <h1>Activities: two plans, one leaderboard</h1>
   <p>Pick the almost-free plan or the fun plan — or mix. Below, every activity is scored 1–100, split into indoor and outdoor, with price, time, rating and location. Anyone can suggest more.</p>
   <div class="plans" id="plans"></div>
@@ -262,8 +262,8 @@ const A=[
  {id:'adream',n:'The Escape Game at American Dream',cat:'group',io:'in',p:46,pt:'from ~$46',min:60,r:4.5,rs:'escaperoom.com',ll:[40.8094,-74.0688],w:'American Dream mall, East Rutherford, NJ',tags:['games'],q:'American Dream mall',note:'Handy if you stay in New Jersey with the car.'}
 ];
 const PLANS=[
- {cls:'a',t:'Almost-free plan',sub:'per person, activities only',days:[['Thu eve',[['ts'],['bryant','watch the skaters',0]]],['Fri',[['chelsea'],['vessel'],['karaoke','evening']]],['Sat',[['memorial'],['sif'],['bridge']]],['Sun',[['wollman'],['kickaxe','evening']]]]},
- {cls:'b',t:'Fun plan',sub:'per person, activities only',days:[['Thu eve',[['ts'],['esb','at night']]],['Fri',[['summit'],['escapology'],['karaoke','evening, optional',0,1]]],['Sat',[['mercer'],['memorial'],['bridge'],['btb']]],['Sun',[['wollman'],['swingers','evening']]],['Mon',[['chelsea']]]]}
+ {cls:'a',t:'Almost-free plan',sub:'per person, activities only',days:[['Fri',[['chelsea','morning'],['vessel'],['ts','evening']]],['Sat',[['memorial'],['sif'],['bridge'],['karaoke','evening']]],['Sun',[['wollman'],['kickaxe','evening']]],['Mon',[['bryant','morning, watch the skaters',0]]]]},
+ {cls:'b',t:'Fun plan',sub:'per person, activities only',days:[['Fri',[['summit','morning'],['escapology'],['ts','evening'],['esb','at night']]],['Sat',[['mercer'],['memorial'],['bridge'],['btb']]],['Sun',[['wollman'],['swingers','evening'],['karaoke','late, optional',0,1]]],['Mon',[['chelsea','morning']]]]}
 ];
 const byId=Object.fromEntries(A.map(a=>[a.id,a]));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
