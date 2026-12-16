@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NYC Trip · Activities</title>
+<meta name="description" content="Group trip to New York, January 7–11, 2027: NYC and group activities split indoor and outdoor, scored 1–100, with a free plan and a ~$250 plan, plus a form to suggest more.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1220);--ink:light-dark(#121a2e,#e9edf7);--mut:light-dark(#56607a,#a3acc4);--card:light-dark(#f4f6fc,#161d31);--line:light-dark(#dde2ef,#2a3350);--navy:#0b2f6b;--sky:#3d7bfd;--coral:#ff6f59;--lime:#e6f5c8;--sun:#ffc53d;--mint:#00a37a;--pink:#f15bb5;--grape:#8b5cf6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.08;margin:0}
+.w{max-width:1180px;margin:0 auto;padding:0 18px}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--coral);color:#10201c;font-weight:700;text-decoration:none;border:0;cursor:pointer}
+.btn.ghost{background:transparent;border:2px solid currentColor}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav.top{position:sticky;top:0;z-index:5;background:#071a3d;color:#fff}
+nav.top .w{display:flex;align-items:center;gap:14px;min-height:56px;flex-wrap:wrap}
+.brand{font-family:"Inter Tight";font-weight:800;font-size:18px;margin-right:auto;text-decoration:none}
+.brand span{color:var(--sun)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;font-weight:600;font-size:14px;text-decoration:none;border:1px solid rgba(255,255,255,.2)}
+.tab.on{background:var(--sky);color:#fff;border-color:var(--sky)}
+.tab.soon{opacity:.75}
+.tab i{font-style:normal;font-size:11px;background:rgba(255,255,255,.16);padding:1px 7px;border-radius:999px}
+@media(max-width:600px){nav.top{position:static}}
+</style>
+<nav class="top" aria-label="Trip sections">
+ <div class="w">
+  <a class="brand" href="./">NYC Trip <span>Jan 7–11</span></a>
+  <div class="tabs">
+   <a class="tab" href="./"><span class="dot" style="background:var(--coral)"></span>Hotels</a>
+   <a class="tab on" href="./activities.html" aria-current="page"><span class="dot" style="background:#fff"></span>Activities</a>
+   <span class="tab soon"><span class="dot" style="background:var(--sun)"></span>Food <i>soon</i></span>
+  </div>
+ </div>
+</nav>
+
+<style>
+.hero{background:var(--navy);color:#fff;padding:36px 0 34px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:auto -80px -160px auto;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(255,197,61,.45),rgba(255,197,61,0) 70%)}
+.hero::after{content:"";position:absolute;left:-120px;top:-140px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(61,123,253,.55),rgba(61,123,253,0) 70%)}
+.hero .w{position:relative;z-index:1}
+.hero .tag{color:var(--sun);font-weight:600;font-size:15px}
+.hero h1{font-size:clamp(30px,5vw,50px);margin:10px 0 12px;max-width:860px}
+.hero p{max-width:700px;color:#d6e0f7;margin:0 0 22px}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:820px){.plans{grid-template-columns:minmax(0,1fr)}}
+.plan{border-radius:20px;padding:20px;color:#10201c}
+.plan.a{background:var(--lime)}.plan.b{background:#ffe3a3}
+.plan .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px}
+.plan h2{font-size:24px}
+.plan .tot{font:800 34px/1 "Inter Tight";text-align:right}
+.plan .tot small{display:block;font:500 13px Inter;color:#4a5568}
+.day{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:8px;padding:7px 0;border-top:1px solid rgba(0,0,0,.1);font-size:14.5px}
+.day b{font-family:"Inter Tight"}
+.day span em{font-style:normal;font-weight:700}
+</style>
+<header class="hero">
+ <div class="w">
+  <div class="tag">6 adults · Thu Jan 7 → Mon Jan 11, 2027 · balanced pace (2–3 things a day)</div>
+  <h1>Activities: two plans, one leaderboard</h1>
+  <p>Pick the almost-free plan or the fun plan — or mix. Below, every activity is scored 1–100, split into indoor and outdoor, with price, time, rating and location. Anyone can suggest more.</p>
+  <div class="plans" id="plans"></div>
+ </div>
+</header>
+
+<style>
+.ctrl{padding:28px 0 6px}
+.ctrl h2,.list h2,.sug h2,.how h2{font-size:clamp(24px,3vw,32px)}
+.lead{color:var(--mut);margin:6px 0 16px;max-width:72ch}
+.seg2{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px;margin:4px 0 14px}
+.seg2 button{min-height:42px;padding:0 18px;border-radius:999px;border:0;background:transparent;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:8px}
+.seg2 button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.vibes{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.vibe{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-weight:600;cursor:pointer;display:flex;align-items:center;gap:8px}
+.vibe[aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 18%,var(--card))}
+.sliders{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 22px}
+@media(max-width:900px){.sliders{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.sliders{grid-template-columns:minmax(0,1fr)}}
+.sl label{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:15px}
+.sl label span:first-child{display:flex;align-items:center;gap:8px}
+.sl output{color:var(--mut);font-weight:500;font-variant-numeric:tabular-nums}
+.sl input{width:100%;height:32px;accent-color:var(--c)}
+</style>
+<section class="ctrl w" aria-labelledby="ch">
+ <h2 id="ch">Indoor or outdoor?</h2>
+ <p class="lead">January in New York is around −3 to 3 °C. Switch between the two pages; activities that are half and half show on both.</p>
+ <div class="seg2" role="group" aria-label="Indoor or outdoor">
+  <button type="button" data-io="in" aria-pressed="true"><span class="dot" style="background:var(--sky)"></span>Indoor</button>
+  <button type="button" data-io="out" aria-pressed="false"><span class="dot" style="background:var(--mint)"></span>Outdoor</button>
+  <button type="button" data-io="all" aria-pressed="false">All</button>
+ </div>
+ <div style="font-weight:600;margin:4px 0 8px">What the group likes</div>
+ <div class="vibes" id="vibes"></div>
+ <div class="sliders" id="sliders"></div>
+</section>
+
+<style>
+.list{padding:26px 0 6px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
+.col h3{font-size:21px;display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.col h3 small{font:500 14px Inter;color:var(--mut)}
+.items{display:flex;flex-direction:column;gap:10px}
+.it{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px}
+.it.s{border-color:var(--sun);box-shadow:0 0 0 2px color-mix(in srgb,var(--sun) 40%,transparent)}
+.sc{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;font:800 24px/1 "Inter Tight";color:#fff}
+.it h4{margin:0;font:700 17px/1.2 "Inter Tight"}
+.meta{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:14px;color:var(--mut);margin:5px 0}
+.meta b{color:var(--ink);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-size:12px;padding:2px 9px;border-radius:999px;font-weight:600;background:color-mix(in srgb,var(--c,#888) 20%,var(--card));color:var(--ink)}
+.seg{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--line);margin-top:8px}
+.seg i{display:block;height:100%}
+.it details{font-size:14px;margin-top:4px}
+.it summary{cursor:pointer;color:var(--mut);font-weight:600;min-height:30px;display:flex;align-items:center}
+.it .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:4px}
+.it .links a{font-weight:600;color:var(--sky)}
+.empty{color:var(--mut);font-size:14px;padding:10px 0}
+.status{font-size:13px;color:var(--mut);margin-top:12px}
+</style>
+<section class="list w" aria-labelledby="lh">
+ <h2 id="lh"><span id="lhTxt">Indoor leaderboard</span></h2>
+ <p class="lead">Score 1–100 from price, guest rating, distance from Times Square and how well it matches what the group likes. Price is per person.</p>
+ <div class="cols">
+  <div class="col"><h3><span class="dot" style="background:var(--coral);width:12px;height:12px"></span>New York activities <small id="cntN"></small></h3><div class="items" id="colN"></div></div>
+  <div class="col"><h3><span class="dot" style="background:var(--grape);width:12px;height:12px"></span>Group activities <small id="cntG"></small></h3><div class="items" id="colG"></div></div>
+ </div>
+ <div class="status" id="status">Loading group suggestions…</div>
+</section>
+
+<style>
+.sug{padding:34px 0 10px}
+.sugbox{background:linear-gradient(135deg,#3b1d7a,#8b5cf6);color:#fff;border-radius:22px;padding:24px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px}
+@media(max-width:860px){.sugbox{grid-template-columns:minmax(0,1fr)}}
+.sugbox .lead{color:#e4dbff}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}
+@media(max-width:560px){form{grid-template-columns:minmax(0,1fr)}}
+.f{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:600}
+.f.full{grid-column:1/-1}
+.f small{font-weight:400;color:#ddd2ff}
+.f input,.f select,.f textarea{font-size:16px;min-height:44px;border-radius:12px;border:0;padding:10px 12px;background:#fff;color:#121a2e}
+.f textarea{min-height:72px;resize:vertical}
+.tagbox{display:flex;flex-wrap:wrap;gap:8px}
+.tagbox label{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);border-radius:999px;padding:6px 12px;font-weight:600;min-height:40px;cursor:pointer}
+.tagbox input{width:18px;height:18px;accent-color:var(--sun)}
+.prev{background:rgba(255,255,255,.12);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px;align-self:start}
+.prev .sc{width:80px;height:80px;font-size:34px;border-radius:20px}
+.prev .row{display:flex;gap:14px;align-items:center}
+.prev .acts{display:flex;flex-wrap:wrap;gap:10px}
+.prev .btn.ghost{color:#fff}
+.err{color:#ffd8cf;font-size:14px;min-height:1.4em}
+.fine{font-size:13px;color:#ddd2ff}
+</style>
+<section class="sug w" id="suggest" aria-labelledby="sh">
+ <div class="sugbox">
+  <div>
+   <h2 id="sh">Suggest an activity</h2>
+   <p class="lead">Seen something on TikTok or Reddit? Add it. It is scored with the same rules and shows up for everyone.</p>
+   <form id="form" novalidate>
+    <label class="f full">Activity name *<input id="i_n" maxlength="80" autocomplete="off"></label>
+    <label class="f">Type<select id="i_cat"><option value="nyc">New York activity</option><option value="group">Group activity</option></select></label>
+    <label class="f">Indoor or outdoor<select id="i_io"><option value="in">Indoor</option><option value="out">Outdoor</option><option value="mix">Both</option></select></label>
+    <label class="f">Price per person ($) *<small>0 if free</small><input id="i_p" type="number" inputmode="decimal" min="0" max="1000" step="1"></label>
+    <label class="f">How long (minutes)<input id="i_min" type="number" inputmode="numeric" min="10" max="600" step="5" value="60"></label>
+    <label class="f">Rating out of 5<small>Google, Tripadvisor… leave empty if unknown</small><input id="i_r" type="number" inputmode="decimal" min="1" max="5" step="0.1"></label>
+    <label class="f">Where<select id="i_zone"></select></label>
+    <label class="f full">Address or neighborhood<input id="i_w" maxlength="80" placeholder="e.g. 21 Dey St, Financial District"></label>
+    <label class="f full">Link (website, TikTok, Reddit…)<input id="i_u" type="url" inputmode="url" maxlength="400" placeholder="https://"></label>
+    <div class="f full">Vibe<div class="tagbox" id="i_tags"></div></div>
+    <label class="f">Your name<input id="i_by" maxlength="40" autocomplete="given-name"></label>
+    <label class="f full">Why this one?<textarea id="i_note" maxlength="300"></textarea></label>
+   </form>
+  </div>
+  <div class="prev" aria-live="polite">
+   <div class="row"><div class="sc" id="p_sc" style="background:#ffffff33">–</div><div><div style="font-weight:700" id="p_name">Your suggestion</div><div class="fine" id="p_rank">Fill in a name and a price</div></div></div>
+   <div class="seg" id="p_seg" style="background:rgba(255,255,255,.2)"></div>
+   <div class="err" id="p_err"></div>
+   <div class="acts">
+    <a class="btn" id="send" href="#" target="_blank" rel="noopener" aria-disabled="true">Send to the group</a>
+    <button class="btn ghost" id="copy" type="button">Copy details</button>
+   </div>
+   <div class="fine">“Send” opens a short GitHub form already filled in (free GitHub account needed). Press “Submit new issue” and it appears here within about 2 minutes. No GitHub? Use “Copy details” and text it to the organizer.</div>
+  </div>
+ </div>
+</section>
+
+<style>
+.how{padding:34px 0 10px}
+.rules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:820px){.rules{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.rules{grid-template-columns:minmax(0,1fr)}}
+.rule{border-radius:16px;padding:14px 16px;background:var(--card);border-top:5px solid var(--c)}
+.rule b{display:block;font-family:"Inter Tight";font-size:17px}
+.rule span{font-size:14px;color:var(--mut)}
+.notes{padding:28px 0 50px}
+.notes ul{margin:8px 0 0;padding-left:20px;max-width:80ch}
+.notes li{margin-bottom:6px}
+footer{background:#071a3d;color:#cdd8f2;font-size:13px;padding:18px 0}
+</style>
+<section class="how w" aria-labelledby="hh">
+ <h2 id="hh">How the score works</h2>
+ <p class="lead">Each factor gives 0 to 1 point, times its weight, scaled to 1–100. If no rating was found, the activity gets half the rating points (counted as average) rather than a made-up rating.</p>
+ <div class="rules" id="rules"></div>
+</section>
+
+<section class="notes w">
+ <h2 style="font-size:24px">Good to know</h2>
+ <ul>
+  <li><b>Prices</b> are the lowest public price per adult found on December 15, 2026 (official sites, ticket sellers, Time Out, Secret NYC). Observation decks use dynamic pricing: sunset and weekend slots cost more.</li>
+  <li><b>Ratings</b> come from the source named on each card (Tiqets, Google, Tripadvisor, Groupon, Expedia, Fever…). Different sites, so treat them as a rough guide.</li>
+  <li><b>Distance</b> is a straight line from Times Square, not a travel time. Hotel not picked yet, so Times Square is the reference point.</li>
+  <li><b>Comedy Cellar</b> is 21+. Book escape rooms, Beat The Bomb and axe throwing ahead for a group of 6.</li>
+  <li><b>Suggestions</b> are added by group members as typed; nobody checks them before they appear.</li>
+ </ul>
+</section>
+<footer><div class="w">Group trip planner · Activities page. Food page coming next.</div></footer>
+
+<script>
+{
+const REPO='bedo-48/nyc-hotels';
+const TS=[40.7580,-73.9855];
+const ZONES={midtown:['Midtown Manhattan',40.7549,-73.9840],downtown:['Downtown / Financial District',40.7075,-74.0113],village:['Chelsea / Village / SoHo',40.7336,-74.0027],uptown:['Upper Manhattan / Central Park',40.7812,-73.9665],brooklyn:['Brooklyn',40.6928,-73.9903],queens:['Queens',40.7447,-73.9485],nj:['New Jersey',40.7440,-74.0324],other:['Elsewhere',40.7128,-74.0060]};
+const VIBES=[{k:'views',t:'Views & landmarks',c:'#ff6f59'},{k:'games',t:'Competitive games',c:'#8b5cf6'},{k:'tiktok',t:'Immersive / TikTok',c:'#f15bb5'},{k:'free',t:'Fun & free',c:'#00a37a'},{k:'night',t:'Night out',c:'#3d7bfd'}];
+const F=[{k:'price',t:'Price',c:'#ff6f59',d:'Free = full points, $60+ per person = zero.'},{k:'rating',t:'Rating',c:'#ffc53d',d:'4.9/5 = full points, 3.8 or less = zero. No rating found = half points.'},{k:'near',t:'Close to Times Sq',c:'#00a37a',d:'Under 1 km = full points, 12 km+ = zero.'},{k:'vibe',t:'Group vibe',c:'#8b5cf6',d:'Full points if it matches at least one vibe the group picked.'}];
+const G='https://www.google.com/maps/search/?api=1&query=';
+const A=[
+ {id:'ts',n:'Times Square at night',cat:'nyc',io:'out',p:0,pt:'Free',min:45,r:null,ll:[40.7580,-73.9855],w:'Broadway & 7th Ave, 42nd–47th St',tags:['views','free','night','tiktok'],q:'Times Square',note:'Go after dark for the full billboard effect. Free.'},
+ {id:'esb',n:'Empire State Building',cat:'nyc',io:'mix',p:44,pt:'from ~$44',min:75,r:4.7,rs:'Tiqets, 3.5k reviews',ll:[40.7484,-73.9857],w:'20 W 34th St, Midtown',tags:['views','night'],q:'Empire State Building',note:'Open-air 86th floor, open until about midnight — great as a night visit.'},
+ {id:'totr',n:'Top of the Rock',cat:'nyc',io:'mix',p:42,pt:'from ~$42',min:75,r:4.6,rs:'Tiqets, 2.3k reviews',ll:[40.7593,-73.9794],w:'30 Rockefeller Plaza',tags:['views'],q:'Top of the Rock',note:'Fully open-air; the best view of the Empire State Building itself.'},
+ {id:'summit',n:'SUMMIT One Vanderbilt',cat:'nyc',io:'in',p:45,pt:'from ~$45',min:90,r:4.7,rs:'Tiqets, 6.5k reviews',ll:[40.7531,-73.9785],w:'45 E 42nd St, next to Grand Central',tags:['views','tiktok'],q:'SUMMIT One Vanderbilt',note:'Mirror rooms and glass ledges — the TikTok one. Expect 30–90 min waits even with timed tickets.'},
+ {id:'vessel',n:'Vessel at Hudson Yards',cat:'nyc',io:'out',p:10,pt:'$10',min:30,r:null,ll:[40.7538,-74.0022],w:'20 Hudson Yards',tags:['views','tiktok'],q:'Vessel Hudson Yards',note:'Reopened with safety mesh; the top level stays closed.'},
+ {id:'liberty',n:'Statue of Liberty + Ellis Island',cat:'nyc',io:'out',p:25.5,pt:'$25.50 ferry',min:300,r:null,ll:[40.7033,-74.0170],w:'Ferry from Battery Park (or Liberty State Park, NJ)',tags:['views'],q:'Statue City Cruises Battery Park',note:'Only Statue City Cruises lands on the islands — ignore street sellers. From NJ, Liberty State Park has easy parking.'},
+ {id:'sif',n:'Staten Island Ferry',cat:'nyc',io:'out',p:0,pt:'Free',min:60,r:null,ll:[40.7014,-74.0131],w:'Whitehall Terminal, South Ferry',tags:['views','free'],q:'Staten Island Ferry Whitehall Terminal',note:'Free round trip with views of the Statue and the skyline.'},
+ {id:'bridge',n:'Brooklyn Bridge walk + DUMBO photo',cat:'nyc',io:'out',p:0,pt:'Free',min:90,r:null,ll:[40.7061,-73.9969],w:'City Hall → DUMBO (Washington St)',tags:['views','free','tiktok'],q:'Brooklyn Bridge',note:'About 30–45 min one way. Finish at Washington St in DUMBO for the classic Manhattan Bridge photo.'},
+ {id:'memorial',n:'9/11 Memorial pools',cat:'nyc',io:'out',p:0,pt:'Free',min:45,r:null,ll:[40.7115,-74.0134],w:'World Trade Center',tags:['views','free'],q:'9/11 Memorial',note:'The outdoor memorial is free; the museum is separate.'},
+ {id:'chelsea',n:'Grand Central → High Line → Chelsea Market',cat:'nyc',io:'mix',p:0,pt:'Free (+ food)',min:150,r:null,ll:[40.7424,-74.0060],w:'Midtown → Chelsea',tags:['free','views'],q:'Chelsea Market',note:'Free walking route; Chelsea Market is a warm indoor food hall at the end.'},
+ {id:'rock',n:'Ice skating at Rockefeller Center',cat:'nyc',io:'out',p:34,pt:'~$22–124 + $12 skates',min:60,r:4.2,rs:'Tripadvisor, 551 reviews',ll:[40.7587,-73.9787],w:'Rink Level, 49th St & 5th Ave',tags:['views','tiktok'],q:'The Rink at Rockefeller Center',note:'The famous rink, 90th season (through Mar 27, 2027). Timed tickets.'},
+ {id:'wollman',n:'Ice skating at Wollman Rink, Central Park',cat:'nyc',io:'out',p:20,pt:'~$10 + $10 skates',min:90,r:null,ll:[40.7679,-73.9743],w:'Central Park, enter at 59th St & 6th Ave',tags:['views'],q:'Wollman Rink',note:'Cheapest Central Park skate, skyline behind you.'},
+ {id:'bryant',n:'Bryant Park Winter Village rink',cat:'nyc',io:'out',p:19,pt:'Free entry, skates ~$19–60',min:60,r:null,ll:[40.7536,-73.9832],w:'42nd St & 6th Ave',tags:['free','views'],q:'Bryant Park Winter Village',note:'Free skating if you bring skates; open through Feb 28, 2027. Holiday shops close Jan 3.'},
+ {id:'mercer',n:'Mercer Labs',cat:'nyc',io:'in',p:42,pt:'~$42–57',min:90,r:4.2,rs:'Fever, 566 reviews',ll:[40.7110,-74.0105],w:'21 Dey St, Financial District',tags:['tiktok'],q:'Mercer Labs 21 Dey St',note:'Art-and-tech museum with infinity rooms; went viral on TikTok. Peak prices on busy days.'},
+ {id:'btb',n:'Beat The Bomb',cat:'group',io:'in',p:45,pt:'~$45–52',min:60,r:4.7,rs:'Bookelevent host score',ll:[40.7033,-73.9890],w:'247 Water St, DUMBO, Brooklyn',tags:['games','tiktok'],q:'Beat The Bomb Brooklyn',note:'Live-action video game in hazmat suits, 2–6 players per team — a group of 6 fits exactly. Ends with a foam blast.'},
+ {id:'teg',n:'The Escape Game NYC',cat:'group',io:'in',p:47,pt:'from $47',min:60,r:4.4,rs:'Expedia 8.8/10',ll:[40.7545,-73.9810],w:'Midtown, near Bryant Park',tags:['games'],q:'The Escape Game NYC',note:'7 rooms, including a hard Prison Break; tax included in price.'},
+ {id:'escapology',n:'Escapology Rockefeller Center',cat:'group',io:'in',p:50,pt:'~$50',min:75,r:4.8,rs:'escaperoom.com',ll:[40.7587,-73.9780],w:'630 5th Ave, Rink Level',tags:['games'],q:'Escapology Rockefeller Center',note:'Always-private rooms (Scooby-Doo, Batman, murder mystery). Next to the rink.'},
+ {id:'bth',n:'Axe throwing — Bury the Hatchet',cat:'group',io:'in',p:52,pt:'$52 (2 hours)',min:120,r:4.9,rs:'Groupon',ll:[40.7296,-73.9590],w:'25 Noble St, Greenpoint, Brooklyn',tags:['games'],q:'Bury The Hatchet Brooklyn',note:'Private lane, 2 hours, BYOB.'},
+ {id:'kickaxe',n:'Axe throwing — Kick Axe',cat:'group',io:'in',p:35,pt:'$35 (75 min)',min:75,r:4.7,rs:'Google, ~2k reviews',ll:[40.6790,-73.9850],w:'622 Degraw St, Gowanus, Brooklyn',tags:['games','night'],q:'Kick Axe Throwing Brooklyn',note:'Lodge-style bar with food and board games; cheaper and shorter than Bury the Hatchet.'},
+ {id:'swingers',n:'Swingers crazy golf',cat:'group',io:'in',p:28,pt:'from ~$23–28',min:90,r:4.4,rs:'Google, 1.2k reviews',ll:[40.7461,-73.9888],w:'35 W 29th St, NoMad',tags:['games','night','tiktok'],q:'Swingers NoMad',note:'Three 9-hole courses, cocktail bars, street food, DJ. Adults-only in the evening.'},
+ {id:'karaoke',n:'Private karaoke room, Koreatown',cat:'group',io:'in',p:25,pt:'~$12–15 per hour each',min:120,r:null,ll:[40.7478,-73.9868],w:'32nd St, Koreatown',tags:['night','games'],q:'Koreatown karaoke Manhattan',note:'e.g. Maru: about $75/hour for a 6–10 person room. Open late.'},
+ {id:'cellar',n:'Comedy Cellar',cat:'group',io:'in',p:45,pt:'~$20–30 + 2 items',min:90,r:null,ll:[40.7302,-74.0003],w:'117 MacDougal St, Greenwich Village',tags:['night'],q:'Comedy Cellar',note:'Famous stand-up club, 21+, two-item minimum per person. Book ahead.'},
+ {id:'adream',n:'The Escape Game at American Dream',cat:'group',io:'in',p:46,pt:'from ~$46',min:60,r:4.5,rs:'escaperoom.com',ll:[40.8094,-74.0688],w:'American Dream mall, East Rutherford, NJ',tags:['games'],q:'American Dream mall',note:'Handy if you stay in New Jersey with the car.'}
+];
+const PLANS=[
+ {cls:'a',t:'Almost-free plan',sub:'per person, activities only',days:[['Thu eve',[['ts'],['bryant','watch the skaters',0]]],['Fri',[['chelsea'],['vessel'],['karaoke','evening']]],['Sat',[['memorial'],['sif'],['bridge']]],['Sun',[['wollman'],['kickaxe','evening']]]]},
+ {cls:'b',t:'Fun plan',sub:'per person, activities only',days:[['Thu eve',[['ts'],['esb','at night']]],['Fri',[['summit'],['escapology'],['karaoke','evening, optional',0]]],['Sat',[['mercer'],['memorial'],['bridge'],['btb']]],['Sun',[['wollman'],['swingers','evening']]],['Mon',[['chelsea']]]]}
+];
+const byId=Object.fromEntries(A.map(a=>[a.id,a]));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cl=x=>Math.max(0,Math.min(1,x));
+const num=(v,a,b,d)=>{const x=Number(v);return Number.isFinite(x)?Math.max(a,Math.min(b,x)):d};
+const safeUrl=u=>/^https:\/\/[^\s"'<>]+$/.test(String(u||''))?String(u):'';
+const km=ll=>{const R=6371,r=Math.PI/180,dl=(ll[0]-TS[0])*r,dg=(ll[1]-TS[1])*r,a=Math.sin(dl/2)**2+Math.cos(TS[0]*r)*Math.cos(ll[0]*r)*Math.sin(dg/2)**2;return 2*R*Math.asin(Math.sqrt(a))};
+const dur=m=>m>=60?(m/60).toFixed(m%60?1:0).replace('.0','')+' h':m+' min';
+const money=p=>p?'$'+(Math.round(p*100)/100).toString():'Free';
+let W={price:30,rating:25,near:15,vibe:30};
+let ON=new Set(['views','games','tiktok','free']);
+let IO='in';
+try{const s=JSON.parse(localStorage.getItem('nyc-act')||'null');if(s){F.forEach(f=>{if(Number.isFinite(s.W?.[f.k]))W[f.k]=num(s.W[f.k],0,50,W[f.k])});if(Array.isArray(s.on))ON=new Set(s.on.filter(k=>VIBES.some(v=>v.k===k)));if(['in','out','all'].includes(s.io))IO=s.io}}catch(e){}
+if(['indoor','outdoor'].includes(location.hash.slice(1)))IO=location.hash==='#indoor'?'in':'out';
+const save=()=>{try{localStorage.setItem('nyc-act',JSON.stringify({W,on:[...ON],io:IO}))}catch(e){}};
+const parts=a=>{const tags=a.tags||[];const free=a.p===0;return{price:cl(1-a.p/60),rating:a.r==null?.5:cl((a.r-3.8)/1.1),near:cl(1-(km(a.ll)-1)/11),vibe:tags.some(t=>ON.has(t))||(free&&ON.has('free'))?1:0}};
+const score=a=>{const p=parts(a);const fs=F;const tw=fs.reduce((s,f)=>s+W[f.k],0)||1;const contrib=fs.map(f=>({...f,v:W[f.k]*p[f.k]/tw}));return{s:Math.round(1+99*contrib.reduce((s,c)=>s+c.v,0)),contrib}};
+const col=s=>s>=80?'#1f9d55':s>=65?'#6aa318':s>=50?'#e39b00':'#e2553f';
+let SUG=[];
+const cleanS=o=>{if(!o||typeof o!=='object')return null;const n=String(o.n||'').trim().slice(0,80);const p=num(o.p,0,1000,NaN);if(!n||!Number.isFinite(p))return null;const z=ZONES[o.zone]?o.zone:'other';const r=o.r==null||o.r===''?null:num(o.r,1,5,null);return{id:'s'+String(o.id||'').replace(/\D/g,'').slice(0,8),n,cat:o.cat==='group'?'group':'nyc',io:['in','out','mix'].includes(o.io)?o.io:'in',p,pt:p?'$'+p:'Free',min:num(o.min,10,600,60),r,rs:r==null?'':'suggested',ll:[ZONES[z][1],ZONES[z][2]],w:String(o.w||ZONES[z][0]).slice(0,80),tags:Array.isArray(o.tags)?o.tags.filter(t=>VIBES.some(v=>v.k===t)).slice(0,5):[],u:safeUrl(o.u),note:String(o.note||'').slice(0,300),by:String(o.by||'').slice(0,40),sug:true}};
+
+/* plans */
+const cost=x=>x[2]??byId[x[0]].p;
+const planTotal=pl=>pl.days.reduce((s,d)=>s+d[1].reduce((t,x)=>t+cost(x),0),0);
+document.getElementById('plans').innerHTML=PLANS.map(pl=>`<div class="plan ${pl.cls}"><div class="hd"><div><h2>${pl.t}</h2><div style="font-size:14px">${pl.cls==='a'?'Mostly free, under $100':'The best of it, within $200–350'}</div></div><div class="tot">$${Math.round(planTotal(pl))}<small>${pl.sub}</small></div></div>${pl.days.map(d=>`<div class="day"><b>${d[0]}</b><span>${d[1].map(x=>{const a=byId[x[0]];return `<em>${esc(a.n)}</em>${x[1]?' ('+esc(x[1])+')':''} · ${esc(cost(x)?money(cost(x)):'free')}`}).join('<br>')}</span></div>`).join('')}</div>`).join('');
+
+/* controls */
+const vibesEl=document.getElementById('vibes'),sl=document.getElementById('sliders');
+vibesEl.innerHTML=VIBES.map(v=>`<button type="button" class="vibe" style="--c:${v.c}" data-v="${v.k}" aria-pressed="false"><span class="dot" style="background:${v.c}"></span>${v.t}</button>`).join('');
+sl.innerHTML=F.map(f=>`<div class="sl" style="--c:${f.c}"><label for="w_${f.k}"><span><span class="dot" style="background:${f.c}"></span>${f.t}</span><output id="o_${f.k}"></output></label><input id="w_${f.k}" type="range" min="0" max="50" step="5"></div>`).join('');
+document.getElementById('rules').innerHTML=F.map(f=>`<div class="rule" style="--c:${f.c}"><b>${f.t}</b><span>${esc(f.d)}</span></div>`).join('');
+const sync=()=>{const tw=F.reduce((s,f)=>s+W[f.k],0)||1;F.forEach(f=>{document.getElementById('w_'+f.k).value=W[f.k];document.getElementById('o_'+f.k).textContent=Math.round(W[f.k]/tw*100)+'%'});vibesEl.querySelectorAll('.vibe').forEach(b=>b.setAttribute('aria-pressed',String(ON.has(b.dataset.v))));document.querySelectorAll('.seg2 button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.io===IO)));document.getElementById('lhTxt').textContent=IO==='in'?'Indoor leaderboard':IO==='out'?'Outdoor leaderboard':'All activities';save()};
+vibesEl.addEventListener('click',e=>{const b=e.target.closest('.vibe');if(!b)return;ON.has(b.dataset.v)?ON.delete(b.dataset.v):ON.add(b.dataset.v);sync();render();preview()});
+sl.addEventListener('input',e=>{const k=e.target.id.replace('w_','');if(k in W){W[k]=Number(e.target.value);sync();render();preview()}});
+document.querySelector('.seg2').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;IO=b.dataset.io;try{history.replaceState(null,'',IO==='all'?location.pathname:'#'+(IO==='in'?'indoor':'outdoor'))}catch(err){}sync();render()});
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h==='indoor'||h==='outdoor'){IO=h==='indoor'?'in':'out';sync();render()}});
+
+/* list */
+const vibeC=Object.fromEntries(VIBES.map(v=>[v.k,v.c]));
+const card=x=>{const a=x.a,d=km(a.ll);return `<article class="it${a.sug?' s':''}">
+ <div class="sc" style="background:${col(x.s)}" aria-label="Score ${x.s} out of 100">${x.s}</div>
+ <div><h4>${esc(a.n)}</h4>
+  <div class="meta"><span><b>${esc(a.pt||money(a.p))}</b></span><span>⏱ ${dur(a.min)}</span><span>${a.r!=null?'★ <b>'+a.r.toFixed(1)+'</b>/5':'★ no rating'}</span><span>📍 ${d<1?'<1':d.toFixed(1)} km from Times Sq</span></div>
+  <div class="chips"><span class="chip" style="--c:${a.io==='in'?'#3d7bfd':a.io==='out'?'#00a37a':'#ffc53d'}">${a.io==='in'?'Indoor':a.io==='out'?'Outdoor':'Indoor + outdoor'}</span>${(a.tags||[]).map(t=>`<span class="chip" style="--c:${vibeC[t]}">${esc(VIBES.find(v=>v.k===t).t)}</span>`).join('')}${a.sug?`<span class="chip" style="--c:#ffc53d">Suggested${a.by?' by '+esc(a.by):''}</span>`:''}</div>
+  <div class="seg">${x.contrib.map(c=>`<i style="width:${c.v*100}%;background:${c.c}"></i>`).join('')}</div>
+  <details><summary>Details & location</summary><div>${esc(a.w)}</div>${a.note?`<div style="margin-top:4px">${esc(a.note)}</div>`:''}${a.rs?`<div style="color:var(--mut);margin-top:4px">Rating source: ${esc(a.rs)}</div>`:''}<div class="links"><a href="${G+encodeURIComponent(a.q||a.w||a.n)}" target="_blank" rel="noopener">Open in Maps</a>${a.u?`<a href="${esc(a.u)}" target="_blank" rel="noopener">Link</a>`:''}</div></details>
+ </div></article>`};
+const ranked=()=>[...A,...SUG].map(a=>({a,...score(a)})).sort((x,y)=>y.s-x.s||x.a.p-y.a.p);
+const render=()=>{const R=ranked().filter(x=>IO==='all'||x.a.io===IO||x.a.io==='mix');for(const [cat,el,cn] of [['nyc','colN','cntN'],['group','colG','cntG']]){const L=R.filter(x=>x.a.cat===cat);document.getElementById(el).innerHTML=L.length?L.map(card).join(''):'<div class="empty">Nothing here yet — suggest one below.</div>';document.getElementById(cn).textContent=L.length+' ranked'}};
+
+/* suggestion form */
+const $=id=>document.getElementById(id);
+$('i_zone').innerHTML=Object.entries(ZONES).map(([k,v])=>`<option value="${k}">${esc(v[0])}</option>`).join('');
+$('i_tags').innerHTML=VIBES.map(v=>`<label><input type="checkbox" value="${v.k}">${esc(v.t)}</label>`).join('');
+const draft=()=>{const z=$('i_zone').value;return{n:$('i_n').value.trim(),cat:$('i_cat').value,io:$('i_io').value,p:$('i_p').value===''?NaN:Number($('i_p').value),min:num($('i_min').value,10,600,60),r:$('i_r').value===''?null:num($('i_r').value,1,5,null),zone:z,w:$('i_w').value.trim(),u:$('i_u').value.trim(),tags:[...$('i_tags').querySelectorAll('input:checked')].map(i=>i.value),by:$('i_by').value.trim(),note:$('i_note').value.trim()}};
+const problems=d=>{const p=[];if(!d.n)p.push('Add the activity name.');if(!(d.p>=0&&d.p<=1000))p.push('Price must be between 0 and $1000 (0 if free).');if(d.u&&!safeUrl(d.u))p.push('The link must start with https://');return p};
+const asItem=d=>({...d,u:safeUrl(d.u),ll:[ZONES[d.zone][1],ZONES[d.zone][2]],pt:d.p?'$'+d.p:'Free'});
+const send=$('send');
+const preview=()=>{const d=draft(),p=problems(d);$('p_name').textContent=d.n||'Your suggestion';
+ if(p.length){$('p_sc').textContent='–';$('p_sc').style.background='#ffffff33';$('p_seg').innerHTML='';$('p_rank').textContent='Fill in a name and a price';$('p_err').textContent=(d.n||!Number.isNaN(d.p))?p[0]:'';send.setAttribute('aria-disabled','true');send.href='#';return}
+ const a=asItem(d),x=score(a),rank=ranked().filter(y=>y.a.cat===a.cat&&y.s>x.s).length+1;
+ $('p_sc').textContent=x.s;$('p_sc').style.background=col(x.s);$('p_rank').textContent=`Would rank #${rank} in ${a.cat==='group'?'group':'New York'} activities`;$('p_err').textContent='';
+ $('p_seg').innerHTML=x.contrib.map(c=>`<i style="width:${c.v*100}%;background:${c.c}"></i>`).join('');
+ const payload={n:d.n,cat:d.cat,io:d.io,p:d.p,min:d.min,r:d.r,zone:d.zone,w:d.w,u:a.u,tags:d.tags,by:d.by,note:d.note};
+ const body='Activity suggestion from the trip page. Just press **Submit new issue** below — nothing else to do.\n\n```json\n'+JSON.stringify(payload,null,1)+'\n```\n';
+ send.href=`https://github.com/${REPO}/issues/new?title=${encodeURIComponent('[Activity suggestion] '+d.n)}&body=${encodeURIComponent(body)}`;send.setAttribute('aria-disabled','false')};
+$('form').addEventListener('input',preview);$('form').addEventListener('change',preview);$('form').addEventListener('submit',e=>e.preventDefault());
+send.addEventListener('click',e=>{if(send.getAttribute('aria-disabled')==='true'){e.preventDefault();$('p_err').textContent=problems(draft())[0]||''}});
+$('copy').addEventListener('click',async()=>{const d=draft(),p=problems(d);if(p.length){$('p_err').textContent=p[0];return}const x=score(asItem(d));const t=`Activity suggestion: ${d.n} (${d.cat==='group'?'group':'New York'}, ${d.io==='in'?'indoor':d.io==='out'?'outdoor':'indoor + outdoor'})\n${d.p?'$'+d.p:'Free'} per person · ${dur(d.min)}${d.r?' · '+d.r+'/5':''} · ${d.w||ZONES[d.zone][0]}\nScore ${x.s}/100${d.u?'\n'+d.u:''}${d.note?'\n'+d.note:''}`;try{await navigator.clipboard.writeText(t);$('copy').textContent='Copied!'}catch(err){$('p_err').textContent='Copy failed — select the text manually.'}setTimeout(()=>{$('copy').textContent='Copy details'},2000)});
+
+/* shared suggestions */
+const load=async()=>{const st=$('status');for(const url of [`https://raw.githubusercontent.com/${REPO}/main/activity-suggestions.json?t=${Date.now()}`,`./activity-suggestions.json?t=${Date.now()}`]){try{const r=await fetch(url,{cache:'no-store'});if(!r.ok)continue;const a=await r.json();if(!Array.isArray(a))continue;SUG=a.map(cleanS).filter(Boolean);render();preview();st.textContent=SUG.length?`${SUG.length} group suggestion${SUG.length>1?'s':''} included (outlined in yellow).`:'No group suggestions yet — be the first below.';return}catch(e){}}st.textContent='Could not load group suggestions right now; showing the curated list.'};
+sync();render();preview();load();
+}
+</script>
+</body>
+</html>
