@@ -222,6 +222,7 @@ footer{background:#071a3d;color:#cdd8f2;font-size:13px;padding:18px 0}
   <li><b>Prices</b> are the lowest public price per adult found on December 15, 2026 (official sites, ticket sellers, Time Out, Secret NYC). Observation decks use dynamic pricing: sunset and weekend slots cost more.</li>
   <li><b>Ratings</b> come from the source named on each card (Tiqets, Google, Tripadvisor, Groupon, Expedia, Fever…). Different sites, so treat them as a rough guide.</li>
   <li><b>Distance</b> is a straight line from Times Square, not a travel time. Hotel not picked yet, so Times Square is the reference point.</li>
+  <li><b>Jazz:</b> NYC Winter Jazzfest's big Manhattan night is January 15, 2027 — after the trip — so the plans use the regular clubs, which play every night. Most have a drink or food minimum on top of the cover.</li>
   <li><b>Comedy Cellar</b> is 21+. Book escape rooms, Beat The Bomb and axe throwing ahead for a group of 6.</li>
   <li><b>Suggestions</b> are added by group members as typed; nobody checks them before they appear.</li>
  </ul>
@@ -233,7 +234,7 @@ footer{background:#071a3d;color:#cdd8f2;font-size:13px;padding:18px 0}
 const REPO='bedo-48/nyc-hotels';
 const TS=[40.7580,-73.9855];
 const ZONES={midtown:['Midtown Manhattan',40.7549,-73.9840],downtown:['Downtown / Financial District',40.7075,-74.0113],village:['Chelsea / Village / SoHo',40.7336,-74.0027],uptown:['Upper Manhattan / Central Park',40.7812,-73.9665],brooklyn:['Brooklyn',40.6928,-73.9903],queens:['Queens',40.7447,-73.9485],nj:['New Jersey',40.7440,-74.0324],other:['Elsewhere',40.7128,-74.0060]};
-const VIBES=[{k:'views',t:'Views & landmarks',c:'#ff6f59'},{k:'games',t:'Competitive games',c:'#8b5cf6'},{k:'tiktok',t:'Immersive / TikTok',c:'#f15bb5'},{k:'free',t:'Fun & free',c:'#00a37a'},{k:'night',t:'Night out',c:'#3d7bfd'}];
+const VIBES=[{k:'views',t:'Views & landmarks',c:'#ff6f59'},{k:'games',t:'Competitive games',c:'#8b5cf6'},{k:'tiktok',t:'Immersive / TikTok',c:'#f15bb5'},{k:'free',t:'Fun & free',c:'#00a37a'},{k:'night',t:'Night out',c:'#3d7bfd'},{k:'jazz',t:'Jazz & live music',c:'#ffc53d'},{k:'film',t:'Movie & TV spots',c:'#00a3c4'}];
 const F=[{k:'price',t:'Price',c:'#ff6f59',d:'Free = full points, $60+ per person = zero.'},{k:'rating',t:'Rating',c:'#ffc53d',d:'4.9/5 = full points, 3.8 or less = zero. No rating found = half points.'},{k:'near',t:'Close to Times Sq',c:'#00a37a',d:'Under 1 km = full points, 12 km+ = zero.'},{k:'vibe',t:'Group vibe',c:'#8b5cf6',d:'Full points if it matches at least one vibe the group picked.'}];
 const G='https://www.google.com/maps/search/?api=1&query=';
 const A=[
@@ -251,6 +252,16 @@ const A=[
  {id:'wollman',n:'Ice skating at Wollman Rink, Central Park',cat:'nyc',io:'out',p:20,pt:'~$10 + $10 skates',min:90,r:null,ll:[40.7679,-73.9743],w:'Central Park, enter at 59th St & 6th Ave',tags:['views'],q:'Wollman Rink',note:'Cheapest Central Park skate, skyline behind you.'},
  {id:'bryant',n:'Bryant Park Winter Village rink',cat:'nyc',io:'out',p:19,pt:'Free entry, skates ~$19–60',min:60,r:null,ll:[40.7536,-73.9832],w:'42nd St & 6th Ave',tags:['free','views'],q:'Bryant Park Winter Village',note:'Free skating if you bring skates; open through Feb 28, 2027. Holiday shops close Jan 3.'},
  {id:'mercer',n:'Mercer Labs',cat:'nyc',io:'in',p:42,pt:'~$42–57',min:90,r:4.2,rs:'Fever, 566 reviews',ll:[40.7110,-74.0105],w:'21 Dey St, Financial District',tags:['tiktok'],q:'Mercer Labs 21 Dey St',note:'Art-and-tech museum with infinity rooms; went viral on TikTok. Peak prices on busy days.'},
+ {id:'vanguard',n:'Village Vanguard (jazz)',cat:'nyc',io:'in',p:50,pt:'$30 cover + $20 minimum',min:90,r:null,ll:[40.7360,-74.0018],w:'178 7th Ave S, West Village',tags:['jazz','night'],q:'Village Vanguard',note:'Open since 1935, the most legendary jazz room in the world. Book sets ahead. The Vanguard Jazz Orchestra plays every Monday.'},
+ {id:'bluenote',n:'Blue Note (jazz)',cat:'nyc',io:'in',p:50,pt:'~$30 cover (big names $75–125) + $20 minimum',min:90,r:null,ll:[40.7309,-74.0007],w:'131 W 3rd St, Greenwich Village',tags:['jazz','night'],q:'Blue Note Jazz Club New York',note:'The famous name; bigger acts, dinner menu, pricier.'},
+ {id:'smalls',n:'Smalls Jazz Club',cat:'nyc',io:'in',p:25,pt:'~$10–25 cover',min:120,r:null,ll:[40.7345,-74.0030],w:'183 W 10th St, West Village',tags:['jazz','night'],q:'Smalls Jazz Club',note:'Small basement club with late-night jam sessions — the budget jazz pick. Mezzrow is next door.'},
+ {id:'birdland',n:'Birdland (jazz)',cat:'nyc',io:'in',p:40,pt:'$20–50 + $10 minimum',min:90,r:null,ll:[40.7593,-73.9887],w:'315 W 44th St, Theater District',tags:['jazz','night'],q:'Birdland Jazz Club',note:'Named after Charlie Parker; a few minutes from Times Square.'},
+ {id:'ghostbusters',n:'Ghostbusters firehouse',cat:'nyc',io:'out',p:0,pt:'Free',min:15,r:null,ll:[40.7196,-74.0066],w:'14 N Moore St, Tribeca',tags:['film','free'],q:'Hook and Ladder Company 8 14 North Moore Street',note:'Real working firehouse (Hook & Ladder 8) — stay clear of the bay doors.'},
+ {id:'friends',n:'Friends apartment building',cat:'nyc',io:'out',p:0,pt:'Free',min:15,r:null,ll:[40.7323,-74.0054],w:'90 Bedford St (at Grove St), West Village',tags:['film','free','tiktok'],q:'90 Bedford Street New York',note:'The exterior from the show; people live there, so photos from the corner only. 5 min walk from the jazz clubs.'},
+ {id:'fifthfilm',n:'Fifth Ave movie stretch: Tiffany & The Plaza',cat:'nyc',io:'out',p:0,pt:'Free',min:45,r:null,ll:[40.7635,-73.9741],w:'727 & 768 5th Ave, by Central Park',tags:['film','free','views'],q:'The Plaza Hotel New York',note:'Breakfast at Tiffany\'s window, then The Plaza from Home Alone 2 — right next to Wollman Rink.'},
+ {id:'amnh',n:'Natural History Museum (Night at the Museum)',cat:'nyc',io:'in',p:37,pt:'$37 (out-of-state adult)',min:150,r:4.1,rs:'Expedia 8.2/10',ll:[40.7813,-73.9740],w:'200 Central Park West',tags:['film'],q:'American Museum of Natural History',note:'The T. rex and the blue whale; warm and indoors.'},
+ {id:'toms',n:'Tom\'s Restaurant (Seinfeld)',cat:'nyc',io:'mix',p:0,pt:'Free to see (cheap diner)',min:45,r:null,ll:[40.8054,-73.9654],w:'2880 Broadway, Morningside Heights',tags:['film','free'],q:'Tom\'s Restaurant 2880 Broadway',note:'The Seinfeld diner exterior; you can eat there too.'},
+ {id:'joker',n:'Joker stairs',cat:'nyc',io:'out',p:0,pt:'Free',min:30,r:null,ll:[40.8366,-73.9246],w:'W 167th St (Shakespeare–Anderson Aves), Highbridge, Bronx',tags:['film','free','tiktok'],q:'Joker Stairs Bronx',note:'The staircase from Joker (2019). Far up in the Bronx, so go only if the group really wants it.'},
  {id:'btb',n:'Beat The Bomb',cat:'group',io:'in',p:45,pt:'~$45–52',min:60,r:4.7,rs:'Bookelevent host score',ll:[40.7033,-73.9890],w:'247 Water St, DUMBO, Brooklyn',tags:['games','tiktok'],q:'Beat The Bomb Brooklyn',note:'Live-action video game in hazmat suits, 2–6 players per team — a group of 6 fits exactly. Ends with a foam blast.'},
  {id:'teg',n:'The Escape Game NYC',cat:'group',io:'in',p:47,pt:'from $47',min:60,r:4.4,rs:'Expedia 8.8/10',ll:[40.7545,-73.9810],w:'Midtown, near Bryant Park',tags:['games'],q:'The Escape Game NYC',note:'7 rooms, including a hard Prison Break; tax included in price.'},
  {id:'escapology',n:'Escapology Rockefeller Center',cat:'group',io:'in',p:50,pt:'~$50',min:75,r:4.8,rs:'escaperoom.com',ll:[40.7587,-73.9780],w:'630 5th Ave, Rink Level',tags:['games'],q:'Escapology Rockefeller Center',note:'Always-private rooms (Scooby-Doo, Batman, murder mystery). Next to the rink.'},
@@ -262,8 +273,8 @@ const A=[
  {id:'adream',n:'The Escape Game at American Dream',cat:'group',io:'in',p:46,pt:'from ~$46',min:60,r:4.5,rs:'escaperoom.com',ll:[40.8094,-74.0688],w:'American Dream mall, East Rutherford, NJ',tags:['games'],q:'American Dream mall',note:'Handy if you stay in New Jersey with the car.'}
 ];
 const PLANS=[
- {cls:'a',t:'Almost-free plan',sub:'per person, activities only',days:[['Fri',[['chelsea','morning'],['vessel'],['ts','evening']]],['Sat',[['memorial'],['sif'],['bridge'],['karaoke','evening']]],['Sun',[['wollman'],['kickaxe','evening']]],['Mon',[['bryant','morning, watch the skaters',0]]]]},
- {cls:'b',t:'Fun plan',sub:'per person, activities only',days:[['Fri',[['summit','morning'],['escapology'],['ts','evening'],['esb','at night']]],['Sat',[['mercer'],['memorial'],['bridge'],['btb']]],['Sun',[['wollman'],['swingers','evening'],['karaoke','late, optional',0,1]]],['Mon',[['chelsea','morning']]]]}
+ {cls:'a',t:'Almost-free plan',sub:'per person, activities only',days:[['Fri',[['chelsea','morning'],['vessel'],['ts','evening']]],['Sat',[['friends','morning'],['ghostbusters'],['memorial'],['sif'],['bridge'],['smalls','evening jazz']]],['Sun',[['wollman'],['fifthfilm'],['kickaxe','evening']]],['Mon',[['bryant','morning, watch the skaters',0]]]]},
+ {cls:'b',t:'Fun plan',sub:'per person, activities only',days:[['Fri',[['summit','morning'],['escapology'],['ts','evening'],['esb','at night']]],['Sat',[['mercer'],['memorial'],['ghostbusters'],['bridge'],['btb']]],['Sun',[['amnh','morning'],['fifthfilm'],['wollman'],['vanguard','evening jazz'],['karaoke','late, optional',0,1]]],['Mon',[['chelsea','morning'],['friends']]]]}
 ];
 const byId=Object.fromEntries(A.map(a=>[a.id,a]));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -274,7 +285,7 @@ const km=ll=>{const R=6371,r=Math.PI/180,dl=(ll[0]-TS[0])*r,dg=(ll[1]-TS[1])*r,a
 const dur=m=>m>=60?(m/60).toFixed(m%60?1:0).replace('.0','')+' h':m+' min';
 const money=p=>p?'$'+(Math.round(p*100)/100).toString():'Free';
 let W={price:30,rating:25,near:15,vibe:30};
-let ON=new Set(['views','games','tiktok','free']);
+let ON=new Set(['views','games','tiktok','free','jazz','film']);
 let IO='in';
 try{const s=JSON.parse(localStorage.getItem('nyc-act')||'null');if(s){F.forEach(f=>{if(Number.isFinite(s.W?.[f.k]))W[f.k]=num(s.W[f.k],0,50,W[f.k])});if(Array.isArray(s.on))ON=new Set(s.on.filter(k=>VIBES.some(v=>v.k===k)));if(['in','out','all'].includes(s.io))IO=s.io}}catch(e){}
 if(['indoor','outdoor'].includes(location.hash.slice(1)))IO=location.hash==='#indoor'?'in':'out';

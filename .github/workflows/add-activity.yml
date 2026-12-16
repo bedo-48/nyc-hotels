@@ -35,7 +35,7 @@ jobs:
             const str = (v, n) => String(v ?? '').replace(/[\x00-\x1f\x7f]/g, ' ').trim().slice(0, n);
             const url = u => /^https:\/\/[^\s"'<>]+$/.test(String(u || '')) && String(u).length <= 400 ? String(u) : '';
             const zones = ['midtown', 'downtown', 'village', 'uptown', 'brooklyn', 'queens', 'nj', 'other'];
-            const vibes = ['views', 'games', 'tiktok', 'free', 'night'];
+            const vibes = ['views', 'games', 'tiktok', 'free', 'night', 'jazz', 'film'];
             let entry = null;
             if (o && typeof o === 'object') {
               const n = str(o.n, 80), p = num(o.p, 0, 1000, NaN);
