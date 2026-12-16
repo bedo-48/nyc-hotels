@@ -263,7 +263,7 @@ const A=[
 ];
 const PLANS=[
  {cls:'a',t:'Almost-free plan',sub:'per person, activities only',days:[['Thu eve',[['ts'],['bryant','watch the skaters',0]]],['Fri',[['chelsea'],['vessel'],['karaoke','evening']]],['Sat',[['memorial'],['sif'],['bridge']]],['Sun',[['wollman'],['kickaxe','evening']]]]},
- {cls:'b',t:'Fun plan',sub:'per person, activities only',days:[['Thu eve',[['ts'],['esb','at night']]],['Fri',[['summit'],['escapology'],['karaoke','evening, optional',0]]],['Sat',[['mercer'],['memorial'],['bridge'],['btb']]],['Sun',[['wollman'],['swingers','evening']]],['Mon',[['chelsea']]]]}
+ {cls:'b',t:'Fun plan',sub:'per person, activities only',days:[['Thu eve',[['ts'],['esb','at night']]],['Fri',[['summit'],['escapology'],['karaoke','evening, optional',0,1]]],['Sat',[['mercer'],['memorial'],['bridge'],['btb']]],['Sun',[['wollman'],['swingers','evening']]],['Mon',[['chelsea']]]]}
 ];
 const byId=Object.fromEntries(A.map(a=>[a.id,a]));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -288,7 +288,7 @@ const cleanS=o=>{if(!o||typeof o!=='object')return null;const n=String(o.n||'').
 /* plans */
 const cost=x=>x[2]??byId[x[0]].p;
 const planTotal=pl=>pl.days.reduce((s,d)=>s+d[1].reduce((t,x)=>t+cost(x),0),0);
-document.getElementById('plans').innerHTML=PLANS.map(pl=>`<div class="plan ${pl.cls}"><div class="hd"><div><h2>${pl.t}</h2><div style="font-size:14px">${pl.cls==='a'?'Mostly free, under $100':'The best of it, within $200–350'}</div></div><div class="tot">$${Math.round(planTotal(pl))}<small>${pl.sub}</small></div></div>${pl.days.map(d=>`<div class="day"><b>${d[0]}</b><span>${d[1].map(x=>{const a=byId[x[0]];return `<em>${esc(a.n)}</em>${x[1]?' ('+esc(x[1])+')':''} · ${esc(cost(x)?money(cost(x)):'free')}`}).join('<br>')}</span></div>`).join('')}</div>`).join('');
+document.getElementById('plans').innerHTML=PLANS.map(pl=>`<div class="plan ${pl.cls}"><div class="hd"><div><h2>${pl.t}</h2><div style="font-size:14px">${pl.cls==='a'?'Mostly free, under $100':'The best of it, within $200–350'}</div></div><div class="tot">$${Math.round(planTotal(pl))}<small>${pl.sub}</small></div></div>${pl.days.map(d=>`<div class="day"><b>${d[0]}</b><span>${d[1].map(x=>{const a=byId[x[0]];return `<em>${esc(a.n)}</em>${x[1]?' ('+esc(x[1])+')':''} · ${x[3]?esc(money(a.p))+' (not counted)':esc(cost(x)?money(cost(x)):'free')}`}).join('<br>')}</span></div>`).join('')}</div>`).join('');
 
 /* controls */
 const vibesEl=document.getElementById('vibes'),sl=document.getElementById('sliders');
