@@ -276,7 +276,7 @@ const render=()=>{const R=ranked();list.innerHTML=R.map((x,i)=>{const h=x.h;retu
  <div class="sc" style="background:${col(x.s)}" aria-label="Score ${x.s} out of 100">${x.s}</div>
  <div><h3>${esc(h.n)}</h3>
   <div class="chips"><span class="chip ${h.zone}">${h.zone==='nj'?'New Jersey':'Manhattan / NYC'}</span>${h.bk?'<span class="chip">Breakfast</span>':'<span class="chip no">No breakfast</span>'}<span class="chip ${h.park?'no':''}">${h.park?'Parking $'+Math.round(h.park)+'/day':'Free parking'}</span>${h.sug?`<span class="chip s">Suggested${h.by?' by '+esc(h.by):''}</span>`:''}</div>
-  <div class="facts"><b>$${Math.round(pp(h))}</b>/person · <b>${h.r.toFixed(1)}</b>/10 · ${SETUPTXT[h.setup]} · ~${Math.round(h.min)} min to Times Sq</div>
+  <div class="facts"><b>$${Math.round(pp(h))}</b>/person · <b>${h.r.toFixed(1)}</b>/10 · ${SETUPTXT[h.setup]} · ~${Math.round(h.min)} min to Times Sq by transit</div>
   <div class="seg" title="Points by factor">${x.contrib.map(c=>`<i style="width:${c.v*100}%;background:${c.c}"></i>`).join('')}</div>
  </div>
  ${h.u?`<a class="btn" href="${esc(h.u)}" target="_blank" rel="noopener">View</a>`:'<span></span>'}
