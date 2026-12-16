@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NYC Hotels Jan 7–11</title>
+<meta name="description" content="Hotel comparison for 6 people in New York and New Jersey, January 7–11, 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1513);--ink:light-dark(#10201c,#e8efe9);--mut:light-dark(#4f625c,#a3b4ad);--g:#00463c;--lime:#e6f5c8;--coral:#ff6f59;--card:light-dark(#f4f8f1,#17211e);--line:light-dark(#d9e3dc,#2a3833)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.08;margin:0}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--g);color:#fff;padding:44px 0 40px}
+.hero .tag{color:var(--lime);font-weight:600;font-size:15px}
+.hero h1{font-size:clamp(32px,5vw,50px);margin:10px 0 14px;max-width:820px}
+.hero p{max-width:680px;color:#d7ebe2;margin:0 0 22px}
+.best{background:var(--lime);color:#10201c;border-radius:18px;padding:24px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:center}
+.best h2{font-size:clamp(24px,3.4vw,34px);margin:6px 0 10px}
+.best ul{margin:0;padding-left:18px}
+.best .price{font-family:"Inter Tight";font-size:48px;font-weight:700;line-height:1}
+.best .sub{font-size:14px;color:#3c524b}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--coral);color:#10201c;font-weight:600;text-decoration:none;margin-top:14px}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(max-width:720px){.best{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="hero">
+ <div class="w">
+  <div class="tag">6 people · 4 nights · Thu Jan 7 → Mon Jan 11, 2027 · 2 rooms</div>
+  <h1>Best overall pick: Residence Inn World Trade Center</h1>
+  <p>It's in Manhattan, it has more space than a standard hotel, breakfast is included and parking costs about half the Manhattan average. If saving money comes first, the best value is Harmony Suites, on the New Jersey side.</p>
+  <div class="best">
+   <div>
+    <div style="font-weight:600">Manhattan · Financial District · rated 8.7/10</div>
+    <h2>Residence Inn by Marriott, World Trade Center</h2>
+    <ul>
+     <li>2 studios, each with its own bathroom and kitchenette, for 3 people each (one king bed and a sofa bed)</li>
+     <li>Breakfast included</li>
+     <li>Parking at the partner garage (80 Gold St): $35 per day on weekdays, $25 on weekends</li>
+    </ul>
+   </div>
+   <div>
+    <div class="price">~$300</div>
+    <div class="sub">per person before tax, parking included (~$1,804 for the group)<br>~$340 per person with tax (estimate)</div>
+    <a class="btn" href="https://www.booking.com/hotel/us/residence-inn-by-marriott-new-york-manhattan-world-trade-center-area.html?checkin=2027-01-07&checkout=2027-01-11&group_adults=6&no_rooms=2&group_children=0&selected_currency=USD">View on Booking</a>
+   </div>
+  </div>
+ </div>
+</header>
+
+<style>
+.cmp{padding:36px 0 8px}
+.cmp h2{font-size:clamp(24px,3vw,32px);margin-bottom:6px}
+.cmp p{color:var(--mut);margin:0 0 18px}
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 5.5em;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+.bar{height:16px;border-radius:8px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:8px}
+.row b{text-align:right;font-variant-numeric:tabular-nums}
+.leg{font-size:13px;color:var(--mut);margin-top:8px}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) 5em}.row .bar{grid-column:1/-1;order:3}}
+</style>
+<section class="cmp w">
+ <h2>New Jersey comes out $60 to $100 cheaper per person</h2>
+ <p>Price per person for the whole stay, before tax, parking included. Reference points: $250 and $300 per person.</p>
+ <div id="bars"></div>
+ <div class="leg">Green: New Jersey (free parking) · Coral: Manhattan (paid parking). Prices taken from Booking.com on December 15, 2026; they may change.</div>
+</section>
+
+<style>
+.zone{padding:34px 0 6px}
+.zone h2{font-size:clamp(24px,3vw,32px)}
+.zone .lead{color:var(--mut);margin:6px 0 18px;max-width:70ch}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.cards{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.card .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.card h3{font-size:21px}
+.score{flex:none;background:var(--g);color:#fff;border-radius:10px;padding:4px 9px;font-weight:700;font-family:"Inter Tight"}
+.where{color:var(--mut);font-size:14px}
+.pp{font-family:"Inter Tight";font-size:34px;font-weight:700;line-height:1}
+.pp small{font-family:Inter;font-size:14px;font-weight:500;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--lime);color:#10201c}
+.chip.no{background:transparent;border:1px solid var(--line);color:var(--mut)}
+.card dl{margin:0;display:grid;grid-template-columns:7em minmax(0,1fr);gap:4px 10px;font-size:14.5px}
+.card dt{color:var(--mut)}.card dd{margin:0}
+.card .plus{font-size:14.5px;margin:0}
+.card .btn{align-self:flex-start;margin-top:auto}
+.rank{font-size:13px;font-weight:600;color:var(--coral)}
+</style>
+<section class="zone w">
+ <h2>New Jersey: free parking and more space</h2>
+ <p class="lead">Secaucus, North Bergen and Edgewater are about 15–25 minutes from Manhattan by bus or train. The idea is to leave the car at the hotel for free and take transit into Manhattan.</p>
+ <div class="cards" id="nj"></div>
+</section>
+
+<section class="zone w">
+ <h2>Manhattan: right there, but paid parking</h2>
+ <p class="lead">In Manhattan, no well-rated hotel offers free parking. These three are the ones where it costs the least. The per-person price includes 4 days of parking.</p>
+ <div class="cards" id="ny"></div>
+</section>
+
+<style>
+.notes{padding:34px 0 50px}
+.notes h2{font-size:24px;margin-bottom:10px}
+.notes ul{margin:0;padding-left:20px;max-width:75ch}
+.notes li{margin-bottom:6px}
+</style>
+<section class="notes w">
+ <h2>Check before booking</h2>
+ <ul>
+  <li><b>Taxes:</b> Booking prices are shown before tax. The "with tax" amount is an estimate: about +15% in New York, +13% in New Jersey. The exact price appears at checkout.</li>
+  <li><b>Manhattan parking:</b> rates come from hotel answers on Booking, and some are a few years old. Best to call the hotel to confirm the price and the vehicle size accepted.</li>
+  <li><b>Sleeping:</b> with 2 rooms for 6, some people share a bed or sleep on a sofa bed. The suites (Harmony, Residence Inn, Homewood) offer more space.</li>
+  <li><b>Availability:</b> about 74% of New York accommodation was already booked for these dates. Better to book soon, ideally with free cancellation.</li>
+ </ul>
+</section>
+
+<script>
+{
+const B='&checkin=2027-01-07&checkout=2027-01-11&group_adults=6&no_rooms=2&group_children=0&selected_currency=USD';
+const L=s=>'https://www.booking.com/hotel/us/'+s+'.html?'+B.slice(1);
+const nj=[
+ {r:'New Jersey #1 · most comfortable',n:'Harmony Suites Secaucus Meadowlands',w:'Secaucus, NJ',s:'8.1',pp:225,tx:255,tot:'~$1,352',bk:true,park:'Free (private, on site)',room:'2 two-bedroom suites, each with a living room and bathroom (2 king beds + 2 sofa beds)',plus:'Each group of 3 gets its own apartment. Indoor pool.',u:L('harmony-suites')},
+ {r:'New Jersey #2 · best rated for the price',n:'Best Western Premier NYC Gateway',w:'North Bergen, NJ',s:'8.6',pp:195,tx:222,tot:'~$1,168',bk:false,park:'Free (on-site garage)',room:'1 room with a king bed + 1 room with 2 queen beds',plus:'Very well rated and the cheapest of the three. Indoor pool.',u:L('best-western-premier-nyc-gateway')},
+ {r:'New Jersey #3 · highest rating',n:'Homewood Suites by Hilton Edgewater',w:'Edgewater, NJ (on the Hudson)',s:'8.8',pp:212,tx:241,tot:'~$1,272',bk:true,park:'Free',room:'Studio suites with a full kitchen',plus:'Highest rating in this comparison. Kitchen to cook meals, quiet area.',u:L('homewood-suites-by-hilton-r-edgewater-nyc-area')}
+];
+const ny=[
+ {r:'Manhattan #1 · best overall pick',n:'Residence Inn World Trade Center',w:'Financial District, Manhattan',s:'8.7',pp:300,tx:340,tot:'~$1,674 + ~$130 parking',bk:true,park:'$35/day on weekdays, $25 on weekends (partner garage, 80 Gold St)',room:'2 studios, each with its own bathroom (king bed + sofa bed), kitchenette',plus:'The most space in Manhattan and the cheapest parking.',u:L('residence-inn-by-marriott-new-york-manhattan-world-trade-center-area')},
+ {r:'Manhattan #2 · cheapest',n:'Four Points by Sheraton Downtown',w:'Financial District, Manhattan',s:'8.2',pp:240,tx:275,tot:'$1,285 + ~$160 parking',bk:false,park:'~$35/day (car), ~$45 (SUV or van) — 2021 rate',room:'1 queen room + 1 room with 2 double beds',plus:'The only one under $300 per person including tax. Free cancellation, pay at the hotel.',u:L('four-points-by-sheraton-financial-district')},
+ {r:'Manhattan #3 · good middle ground',n:'Courtyard by Marriott World Trade Center',w:'Financial District, Manhattan',s:'8.5',pp:279,tx:315,tot:'$1,454 + ~$220 parking',bk:false,park:'~$55/day at a nearby garage (no hotel parking)',room:'1 room with a king bed + 1 room with 2 double beds',plus:'Recent, well-rated hotel, but parking is expensive.',u:L('courtyard-marriott-new-york-world-trade-cente')}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const card=h=>`<article class="card">
+ <div class="rank">${esc(h.r)}</div>
+ <div class="top"><div><h3>${esc(h.n)}</h3><div class="where">${esc(h.w)}</div></div><div class="score">${esc(h.s)}</div></div>
+ <div class="pp">~$${h.pp} <small>/ person before tax · ~$${h.tx} with tax</small></div>
+ <div class="chips">${h.bk?'<span class="chip">Breakfast included</span>':'<span class="chip no">No breakfast</span>'}<span class="chip">${/Free/.test(h.park)?'Free parking':'Paid parking'}</span></div>
+ <dl><dt>Group total</dt><dd>${esc(h.tot)}</dd><dt>Comfort</dt><dd>${esc(h.room)}</dd><dt>Parking</dt><dd>${esc(h.park)}</dd></dl>
+ <p class="plus">${esc(h.plus)}</p>
+ <a class="btn" href="${h.u}">View on Booking</a>
+</article>`;
+document.getElementById('nj').innerHTML=nj.map(card).join('');
+document.getElementById('ny').innerHTML=ny.map(card).join('');
+const all=[...nj.map(h=>({...h,c:'var(--g)'})),...ny.map(h=>({...h,c:'var(--coral)'}))].sort((a,b)=>a.pp-b.pp);
+const max=340;
+document.getElementById('bars').innerHTML=all.map(h=>`<div class="row"><span>${esc(h.n)}</span><div class="bar"><i style="width:${h.pp/max*100}%;background:${h.c}"></i></div><b>$${h.pp}</b></div>`).join('');
+}
+</script>
+</body>
+</html>
